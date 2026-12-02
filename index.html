@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luyện Thi Tiếng Pháp A1 - Le Nouveau Taxi ! 1</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts hỗ trợ tốt dấu tiếng Việt và tiếng Pháp -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            bg: '#F4F9FD',
+                            card: '#FFFFFF',
+                            primary: '#5C9CE6',
+                            primaryHover: '#4385D1',
+                            primaryLight: '#E3F0FC',
+                            accent: '#F59E0B',
+                            accentLight: '#FEF3C7',
+                            accentSoft: '#FDBA74',
+                            text: '#1E293B',
+                            muted: '#64748B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F4F9FD;
+            color: #1E293B;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Tùy chỉnh thanh cuộn */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4F9FD;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-pastel-primaryLight selection:text-pastel-primaryHover">
+
+    <!-- Thanh điều hướng trên cùng (Có thể thu gọn) -->
+    <header id="app-header" class="bg-white/90 backdrop-blur-md border-b border-blue-100 sticky top-0 z-40 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div id="header-content" class="flex items-center justify-between h-16 transition-all duration-300 overflow-hidden">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+                    <div class="w-10 h-10 rounded-xl bg-pastel-primary text-white flex items-center justify-center font-bold text-lg shadow-sm">
+                        FR
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-slate-800 text-base sm:text-lg leading-tight">LUYỆN THI TIẾNG PHÁP A1</h1>
+                        <p class="text-xs text-slate-500 hidden sm:block">Le Nouveau Taxi ! 1 • Leçons 7–18</p>
+                    </div>
+                </div>
+
+                <nav class="flex items-center gap-1 sm:gap-2">
+                    <button onclick="navigateTo('home')" id="nav-home" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-pastel-primaryLight hover:text-pastel-primary transition">
+                        Trang chủ
+                    </button>
+                    <button onclick="navigateTo('modes')" id="nav-modes" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-pastel-primaryLight hover:text-pastel-primary transition">
+                        Luyện tập
+                    </button>
+                    <button onclick="navigateTo('progress')" id="nav-progress" class="px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-pastel-primaryLight hover:text-pastel-primary transition">
+                        Tiến độ
+                    </button>
+                </nav>
+            </div>
+        </div>
+        <!-- Nút thu gọn / mở rộng thanh điều hướng -->
+        <button onclick="toggleHeader()" id="toggle-header-btn" title="Thu gọn/Mở rộng thanh điều hướng" class="absolute right-4 -bottom-6 bg-white border border-blue-100 text-slate-500 hover:text-pastel-primary rounded-b-xl px-3 py-0.5 text-xs font-medium shadow-sm flex items-center gap-1 transition">
+            <span id="toggle-header-text">Thu gọn</span>
+            <svg id="toggle-header-icon" class="w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path>
+            </svg>
+        </button>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main id="main-container" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        <!-- Nội dung từng màn hình sẽ được render tại đây -->
+    </main>
+
+    <!-- Hộp thoại xác nhận / Thông báo tùy chỉnh (Thay thế alert/confirm) -->
+    <div id="custom-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-blue-50 fade-in">
+            <h3 id="modal-title" class="text-lg font-bold text-slate-800 mb-2">Thông báo</h3>
+            <p id="modal-message" class="text-slate-600 text-sm mb-6 leading-relaxed"></p>
+            <div id="modal-actions" class="flex justify-end gap-3">
+                <!-- Các nút được chèn động -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. NGÂN HÀNG DỮ LIỆU CÂU HỎI (170 CÂU TỪ LEÇON 7 ĐẾN LEÇON 18)
+        // Đảm bảo giữ nguyên văn bản tiếng Pháp, thứ tự đáp án gốc và phần đính chính
+        // =========================================================================
+        const LESSONS_META = [
+            { id: 7, title: "Leçon 7 – Shopping", group: "7-8", count: 10 },
+            { id: 8, title: "Leçon 8 – Le coin des artistes", group: "7-8", count: 10 },
+            { id: 9, title: "Leçon 9 – Appartement à louer", group: "9-10", count: 15 },
+            { id: 10, title: "Leçon 10 – C'est par où ?", group: "9-10", count: 15 },
+            { id: 11, title: "Leçon 11 – Bon voyage !", group: "11-12", count: 15 },
+            { id: 12, title: "Leçon 12 – Marseille", group: "11-12", count: 15 },
+            { id: 13, title: "Leçon 13 – Un aller simple", group: "13-14", count: 15 },
+            { id: 14, title: "Leçon 14 – À Londres", group: "13-14", count: 15 },
+            { id: 15, title: "Leçon 15 – Le dimanche matin", group: "15-16", count: 15 },
+            { id: 16, title: "Leçon 16 – Une journée avec Laure Manaudou", group: "15-16", count: 15 },
+            { id: 17, title: "Leçon 17 – On fait des crêpes ?", group: "17-18", count: 15 },
+            { id: 18, title: "Leçon 18 – Il est comment ?", group: "17-18", count: 15 }
+        ];
+
+        const QUESTION_BANK = [
+            // ================= LEÇON 7 – SHOPPING (10 CÂU) =================
+            { id: "L7_1", lesson: 7, originalNum: 1, question: "Tu aimes _______ pull noir ?", options: ["ce", "cet", "cette", "ces"], answer: 0, explanation: "pull là danh từ giống đực bắt đầu bằng phụ âm → dùng ce." },
+            { id: "L7_2", lesson: 7, originalNum: 2, question: "Je trouve _______ objet très original.", options: ["ce", "cet", "cette", "ces"], answer: 1, explanation: "objet là danh từ giống đực bắt đầu bằng nguyên âm → dùng cet." },
+            { id: "L7_3", lesson: 7, originalNum: 3, question: "_______ robe verte est rất jolie.", options: ["Ce", "Cet", "Cette", "Ces"], answer: 2, explanation: "robe là danh từ giống cái số ít → dùng cette." },
+            { id: "L7_4", lesson: 7, originalNum: 4, question: "Regarde _______ chaussures jaunes !", options: ["ce", "cet", "cette", "ces"], answer: 3, explanation: "chaussures là danh từ số nhiều → dùng ces." },
+            { id: "L7_5", lesson: 7, originalNum: 5, question: "_______ est la couleur de ce sac ?", options: ["Quel", "Quelle", "Quels", "Quelles"], answer: 1, explanation: "couleur là danh từ giống cái số ít → dùng Quelle." },
+            { id: "L7_6", lesson: 7, originalNum: 6, question: "_______ vêtements est-ce que tu cherches ?", options: ["Quel", "Quelle", "Quels", "Quelles"], answer: 2, explanation: "vêtements là danh từ giống đực số nhiều → dùng Quels." },
+            { id: "L7_7", lesson: 7, originalNum: 7, question: "Excusez-moi, ce pantalon coûte _______ ? – Il coûte 59 euros.", options: ["comment", "combien", "quel", "quoi"], answer: 1, explanation: "Hỏi giá tiền → dùng combien (coûte combien)." },
+            { id: "L7_8", lesson: 7, originalNum: 8, question: "_______ tu trouves cette chemise ? – Je la trouve très belle.", options: ["Comment", "Combien", "Quel", "Où"], answer: 0, explanation: "Hỏi nhận xét / đánh giá → dùng Comment (Comment tu trouves...?)." },
+            { id: "L7_9", lesson: 7, originalNum: 9, question: "Số 80 trong tiếng Pháp được viết là:", options: ["soixante-dix", "quatre-vingts", "quatre-vingt-dix", "cent"], answer: 1, explanation: "Số 80 = quatre-vingts (có \"s\")." },
+            { id: "L7_10", lesson: 7, originalNum: 10, question: "Số 94 (35 + 59) được viết bằng chữ là:", options: ["soixante-quatorze", "quatre-vingt-quatorze", "cent quatre", "quatre-vingt-dix-quatre"], answer: 1, explanation: "Số 94 = quatre-vingt-quatorze (80 + 14)." },
+
+            // ================= LEÇON 8 – LE COIN DES ARTISTES (10 CÂU) =================
+            { id: "L8_11", lesson: 8, originalNum: 11, question: "Colette (1873-1954) est un grand _______ français.", options: ["peintre", "sculpteur", "écrivain", "musicien"], answer: 2, explanation: "Colette là nhà văn (écrivain)." },
+            { id: "L8_12", lesson: 8, originalNum: 12, question: "Camille Claudel est une célèbre _______.", options: ["sculpteur", "peintre", "chanteuse", "poète"], answer: 0, explanation: "Camille Claudel là nhà điêu khắc (sculpteur)." },
+            { id: "L8_13", lesson: 8, originalNum: 13, question: "L'homme à _______ de la photo porte un blouson noir.", options: ["centre", "gauche", "contre", "sous"], answer: 1, explanation: "Cụm chỉ vị trí: à gauche (de) (bên trái)." },
+            { id: "L8_14", lesson: 8, originalNum: 14, question: "Le poète est _______ Henri Matisse et Camille Claudel.", options: ["entre", "à côté", "contre", "sur"], answer: 0, explanation: "Vị trí nằm giữa 2 đối tượng → dùng entre... et..." },
+            { id: "L8_15", lesson: 8, originalNum: 15, question: "La table devant elle est _______ le mur, sous la fenêtre.", options: ["dans", "contre", "entre", "chez"], answer: 1, explanation: "Vị trí đặt áp sát/tựa vào tường → dùng contre le mur." },
+            { id: "L8_16", lesson: 8, originalNum: 16, question: "L'homme brun, _______, il porte une chemise blanche et un jean.", options: ["il", "le", "lui", "se"], answer: 2, explanation: "Đại từ nhấn mạnh cho il (ngôi thứ 3 số ít giống đực) là lui." },
+            { id: "L8_17", lesson: 8, originalNum: 17, question: "Ce n'est pas le chapeau de Pierre. Ce chapeau est à _______ !", options: ["moi", "je", "me", "mon"], answer: 0, explanation: "Cấu trúc sở hữu être à + đại từ nhấn mạnh (ngôi je → moi)." },
+            { id: "L8_18", lesson: 8, originalNum: 18, question: "Marine adore la musique. Ce CD de Pavarotti est à _______.", options: ["la", "sa", "elle", "lui"], answer: 2, explanation: "Cấu trúc sở hữu être à + đại từ nhấn mạnh (ngôi elle → elle)." },
+            { id: "L8_19", lesson: 8, originalNum: 19, question: "Un tableau est une œuvre d'art créée par un _______.", options: ["poète", "peintre", "écrivain", "sculpteur"], answer: 1, explanation: "Bức tranh (tableau) là tác phẩm của họa sĩ (peintre)." },
+            { id: "L8_20", lesson: 8, originalNum: 20, question: "La femme est _______ de la photo, entre les deux hommes.", options: ["au centre", "à droite", "derrière", "sous"], answer: 0, explanation: "Cụm chỉ vị trí: au centre (de) (ở giữa/trung tâm)." },
+
+            // ================= LEÇON 9 – APPARTEMENT À LOUER (15 CÂU) =================
+            { id: "L9_1", lesson: 9, originalNum: 1, question: "Từ viết tắt \"sdb\" trong thông tin bất động sản có nghĩa là:", options: ["salle de bains", "salle de bureau", "sous-sol bas", "salon de beauté"], answer: 0, explanation: "sdb = salle de bains (phòng tắm)." },
+            { id: "L9_2", lesson: 9, originalNum: 2, question: "Từ viết tắt \"chbre\" có nghĩa là:", options: ["chemin", "chambre", "cuisine", "couloir"], answer: 1, explanation: "chbre = chambre (phòng ngủ)." },
+            { id: "L9_3", lesson: 9, originalNum: 3, question: "Ce logement n'est pas bruyant, il est très _______.", options: ["sombre", "ancien", "calme", "petit"], answer: 2, explanation: "Không ồn ào (pas bruyant) → yên tĩnh (calme)." },
+            { id: "L9_4", lesson: 9, originalNum: 4, question: "Trái nghĩa với tính từ \"clair\" (sáng sủa) là:", options: ["grand", "sombre", "récent", "bruyant"], answer: 1, explanation: "Trái nghĩa với clair (sáng) là sombre (tối)." },
+            { id: "L9_5", lesson: 9, originalNum: 5, question: "Trái nghĩa với tính từ \"récent\" (mới xây) là:", options: ["calme", "ancien", "petit", "clair"], answer: 1, explanation: "Trái nghĩa với récent (mới) là ancien (cũ/cổ)." },
+            { id: "L9_6", lesson: 9, originalNum: 6, question: "_______ se trouve la cuisine ? – Elle est à côté de l'entrée.", options: ["Comment", "Combien", "Où", "Quand"], answer: 2, explanation: "Hỏi vị trí phòng → dùng Où (Où se trouve... ?)." },
+            { id: "L9_7", lesson: 9, originalNum: 7, question: "Mes parents habitent à Lyon, je vais souvent chez _______.", options: ["ils", "leur", "eux", "les"], answer: 2, explanation: "Đại từ nhấn mạnh thay cho danh từ giống đực số nhiều (mes parents) là eux." },
+            { id: "L9_8", lesson: 9, originalNum: 8, question: "Mes sœurs ont un bel appartement, nous dînons chez _______ ce soir.", options: ["elles", "leur", "ses", "eux"], answer: 0, explanation: "Đại từ nhấn mạnh thay cho danh từ giống cái số nhiều (mes sœurs) là elles." },
+            { id: "L9_9", lesson: 9, originalNum: 9, question: "Bienvenue chez _______ ! Entrez, je vous en prie.", options: ["nous", "nos", "notre", "on"], answer: 0, explanation: "chez + đại từ nhấn mạnh: chez nous (tại nhà chúng tôi)." },
+            { id: "L9_10", lesson: 9, originalNum: 10, question: "La chambre se trouve _______ bout du couloir.", options: ["en", "au", "du", "dans"], answer: 1, explanation: "Cụm vị trí: au bout de (ở cuối...)." },
+            { id: "L9_11", lesson: 9, originalNum: 11, question: "L'immeuble se trouve _______ coin de la rue.", options: ["au", "du", "en", "à la"], answer: 0, explanation: "Cụm vị trí: au coin de (ở góc...)." },
+            { id: "L9_12", lesson: 9, originalNum: 12, question: "La cuisine est en face _______ la salle de bains.", options: ["du", "de", "de la", "des"], answer: 2, explanation: "Cụm vị trí: en face de + la → en face de la." },
+            { id: "L9_13", lesson: 9, originalNum: 13, question: "Phòng dùng để tiếp khách và sinh hoạt chung trong nhà là:", options: ["le couloir", "le salon", "le parking", "l'ascenseur"], answer: 1, explanation: "le salon (phòng khách)." },
+            { id: "L9_14", lesson: 9, originalNum: 14, question: "Tầng trệt của tòa nhà trong tiếng Pháp gọi là:", options: ["le premier étage", "le dernier étage", "le rez-de-chaussée", "le sous-sol"], answer: 2, explanation: "le rez-de-chaussée (tầng trệt)." },
+            { id: "L9_15", lesson: 9, originalNum: 15, question: "Je cherche un appartement _______ deux chambres pour ma famille.", options: ["dans", "avec", "sur", "en"], answer: 1, explanation: "avec (với / có bao gồm): un appartement avec deux chambres." },
+
+            // ================= LEÇON 10 – C'EST PAR OÙ ? (15 CÂU) =================
+            { id: "L10_16", lesson: 10, originalNum: 16, question: "Pour aller à la gare, _______ tout droit ! (chỉ đường lịch sự, ngôi vous)", options: ["allez", "va", "allons", "allez-vous"], answer: 0, explanation: "Mệnh lệnh ngôi vous của aller là allez." },
+            { id: "L10_17", lesson: 10, originalNum: 17, question: "_______ à gauche après la banque ! (chỉ đường cho bạn bè, ngôi tu)", options: ["Tournez", "Tourne", "Tournes", "Tourner"], answer: 1, explanation: "Mệnh lệnh ngôi tu của động từ đuôi -er (tourner) là tourne (bỏ s)." },
+            { id: "L10_18", lesson: 10, originalNum: 18, question: "Nous _______ le métro pour aller au centre-ville.", options: ["prenons", "prenez", "prennent", "prends"], answer: 0, explanation: "Động từ prendre ở ngôi nous là prenons." },
+            { id: "L10_19", lesson: 10, originalNum: 19, question: "Ils _______ un taxi pour aller à l'aéroport.", options: ["prend", "prenons", "prennent", "prenez"], answer: 2, explanation: "Động từ prendre ở ngôi ils/elles là prennent." },
+            { id: "L10_20", lesson: 10, originalNum: 20, question: "Je vais _______ cinéma ce soir. (à + le)", options: ["à la", "au", "aux", "de la"], answer: 1, explanation: "Mạo từ kết hợp: à + le → au (au cinéma)." },
+            { id: "L10_21", lesson: 10, originalNum: 21, question: "Il habite près _______ gare routière. (de + la)", options: ["du", "de la", "des", "au"], answer: 1, explanation: "Danh từ giống cái gare → près de la gare." },
+            { id: "L10_22", lesson: 10, originalNum: 22, question: "Tu vas à la banque ? – Oui, j'_______ vais.", options: ["en", "y", "le", "la"], answer: 1, explanation: "Đại từ y thay thế cho cụm chỉ nơi chốn bắt đầu bằng à (à la banque)." },
+            { id: "L10_23", lesson: 10, originalNum: 23, question: "Est-ce qu'ils sont au musée ? – Oui, ils _______ sont.", options: ["y", "en", "les", "des"], answer: 0, explanation: "Đại từ y thay thế cho au musée." },
+            { id: "L10_24", lesson: 10, originalNum: 24, question: "Elle aime se déplacer _______ vélo dans la ville.", options: ["en", "à", "par", "dans"], answer: 1, explanation: "Phương tiện hở/đi bộ dùng giới từ à (à vélo)." },
+            { id: "L10_25", lesson: 10, originalNum: 25, question: "Nous voyageons souvent _______ bus.", options: ["à", "en", "par", "au"], answer: 1, explanation: "Phương tiện trong cabin kín dùng giới từ en (en bus)." },
+            { id: "L10_26", lesson: 10, originalNum: 26, question: "Tìm từ khác loại với các từ còn lại:", options: ["musée", "banque", "magasin", "voiture"], answer: 3, explanation: "voiture (xe hơi) là phương tiện; 3 từ còn lại là công trình công cộng." },
+            { id: "L10_27", lesson: 10, originalNum: 27, question: "Động từ nào KHÔNG thuộc nhóm động từ chỉ đường / phương hướng?", options: ["aimer", "prendre", "aller", "traverser"], answer: 0, explanation: "aimer (yêu thích) không phải động từ chỉ phương hướng/di chuyển." },
+            { id: "L10_28", lesson: 10, originalNum: 28, question: "Pour aller à la poste, _______ le pont et tournez à droite ! (ngôi vous)", options: ["traversez", "traverses", "traverse", "traverser"], answer: 0, explanation: "Mệnh lệnh ngôi vous của traverser là traversez." },
+            { id: "L10_29", lesson: 10, originalNum: 29, question: "Tu vas au lycée comment ? – J'y vais _______ pied.", options: ["en", "à", "par", "au"], answer: 1, explanation: "Đi bộ dùng cụm cố định à pied." },
+            { id: "L10_30", lesson: 10, originalNum: 30, question: "Cụm từ \"C'est par où ?\" có nghĩa là:", options: ["Mấy giờ rồi?", "Đi đường nào / Ở hướng nào?", "Giá bao nhiêu?", "Bạn tên là gì?"], answer: 1, explanation: "C'est par où ? = Đi đường nào / Ở hướng nào?" },
+
+            // ================= LEÇON 11 – BON VOYAGE ! (15 CÂU) =================
+            { id: "L11_1", lesson: 11, originalNum: 1, question: "La Martinique est une belle _______ située dans la mer des Caraïbes.", options: ["île", "terrasse", "agence", "piscine"], answer: 0, explanation: "une île (một hòn đảo)." },
+            { id: "L11_2", lesson: 11, originalNum: 2, question: "L'hôtel La Marina se trouve _______ bord de la mer.", options: ["en", "au", "à la", "du"], answer: 1, explanation: "Cụm vị trí: au bord de la mer (ở ven biển)." },
+            { id: "L11_3", lesson: 11, originalNum: 3, question: "Saint-Pierre est une ville située _______ nord de l'île.", options: ["au", "en", "à", "du"], answer: 0, explanation: "Cụm vị trí: au nord de (phía bắc)." },
+            { id: "L11_4", lesson: 11, originalNum: 4, question: "_______ un hôtel magnifique avec une grande piscine.", options: ["Il a", "C'est", "Elle est", "Il est"], answer: 1, explanation: "Cấu trúc C'est + mạo từ + danh từ: C'est un hôtel..." },
+            { id: "L11_5", lesson: 11, originalNum: 5, question: "À la Martinique, _______ parle français et créole. (chỉ người dân nói chung)", options: ["on", "nous", "ils", "vous"], answer: 0, explanation: "Đại từ On chỉ người dân / mọi người nói chung (On parle français)." },
+            { id: "L11_6", lesson: 11, originalNum: 6, question: "Ce soir, _______ va au restaurant entre amis. (= nous)", options: ["on", "il", "elle", "ils"], answer: 0, explanation: "Đại từ On mang nghĩa bằng nous (chúng tôi)." },
+            { id: "L11_7", lesson: 11, originalNum: 7, question: "L'hôtel propose des chambres _______ air conditionné.", options: ["avec", "sans de", "dans", "pour"], answer: 0, explanation: "avec air conditionné (có điều hòa)." },
+            { id: "L11_8", lesson: 11, originalNum: 8, question: "Je réserve mon séjour dans une _______ de voyages.", options: ["gare", "terrasse", "agence", "piscine"], answer: 2, explanation: "une agence de voyages (công ty du lịch)." },
+            { id: "L11_9", lesson: 11, originalNum: 9, question: "Vous avez une chambre avec une _______ en face de la mer.", options: ["terrasse", "agence", "aéroport", "île"], answer: 0, explanation: "une terrasse (hiên / sân thượng / ban công)." },
+            { id: "L11_10", lesson: 11, originalNum: 10, question: "Pour visiter le centre de l'île, on peut faire une visite _______ hélicoptère.", options: ["à", "en", "par", "au"], answer: 1, explanation: "Phương tiện di chuyển kín dùng en: en hélicoptère." },
+            { id: "L11_11", lesson: 11, originalNum: 11, question: "L'hôtel La Marina se trouve à l'_______ de l'île.", options: ["ouest", "haut", "bord", "dans"], answer: 0, explanation: "à l'ouest de l'île (ở phía tây hòn đảo)." },
+            { id: "L11_12", lesson: 11, originalNum: 12, question: "Comment trouvez-vous cet hôtel ? – C'est _______ !", options: ["parfait", "parfaitement", "perfection", "parfaites"], answer: 0, explanation: "Cấu trúc C'est + tính từ: C'est parfait !" },
+            { id: "L11_13", lesson: 11, originalNum: 13, question: "Sainte-Luce se trouve _______ sud de la Martinique.", options: ["au", "en", "du", "à la"], answer: 0, explanation: "Cụm vị trí: au sud de (ở phía nam)." },
+            { id: "L11_14", lesson: 11, originalNum: 14, question: "Cấu trúc nào dưới đây viết ĐÚNG theo ngữ pháp Bài 11?", options: ["C'est une grande île avec de jolies plages.", "C'est grande île de jolies plages.", "Il y a une grande île avec de jolies plages.", "C'est une grande île a de jolies plages."], answer: 0, explanation: "Cấu trúc C'est un(e) + N + avec + N: C'est une grande île avec de jolies plages." },
+            { id: "L11_15", lesson: 11, originalNum: 15, question: "Từ nào dùng để chỉ \"sân bay\" trong tiếng Pháp?", options: ["aéroport", "agence", "hélicoptère", "terrasse"], answer: 0, explanation: "un aéroport (sân bay)." },
+
+            // ================= LEÇON 12 – MARSEILLE (15 CÂU) =================
+            { id: "L12_16", lesson: 12, originalNum: 16, question: "Marseille est une grande ville située au _______ de la France.", options: ["nord", "sud", "est", "ouest"], answer: 1, explanation: "Marseille nằm ở phía nam nước Pháp (au sud de la France)." },
+            { id: "L12_17", lesson: 12, originalNum: 17, question: "Cảng cổ nổi tiếng ở thành phố Marseille được gọi là:", options: ["Vieux-Port", "Château d'If", "Musée Cantini", "Calanques"], answer: 0, explanation: "Cảng cổ Marseille = Vieux-Port." },
+            { id: "L12_18", lesson: 12, originalNum: 18, question: "Pour aller de Paris à Marseille très rapidement, on prend le _______.", options: ["bus", "TGV", "bateau", "vélo"], answer: 1, explanation: "Tàu cao tốc kết nối các thành phố = TGV." },
+            { id: "L12_19", lesson: 12, originalNum: 19, question: "Phương tiện gửi tin nhắn / lời chúc du lịch có hình ảnh gửi cho bạn bè là:", options: ["une carte postale", "un bon de commande", "une petite annonce", "un plan de ville"], answer: 0, explanation: "Bưu thiếp du lịch = une carte postale." },
+            { id: "L12_20", lesson: 12, originalNum: 20, question: "Chère Pauline, je te souhaite de très _______ vacances !", options: ["bon", "bonne", "bonnes", "bons"], answer: 2, explanation: "vacances là danh từ giống cái số nhiều → tính từ bonnes." },
+            { id: "L12_21", lesson: 12, originalNum: 21, question: "Le musée des Beaux-Arts est en face _______ la poste.", options: ["du", "de", "de la", "des"], answer: 2, explanation: "Cụm vị trí: en face de + la poste → en face de la poste." },
+            { id: "L12_22", lesson: 12, originalNum: 22, question: "Pour aller à l'office de tourisme, vous _______ la première rue à droite.", options: ["prenez", "tournez", "allez", "passez"], answer: 0, explanation: "prendre la première rue à droite (đi vào con đường đầu tiên bên phải)." },
+            { id: "L12_23", lesson: 12, originalNum: 23, question: "Nous sommes à Marseille từ hai ngày nay và chúng tôi rất thích thành phố này:", options: ["aimons", "adorons", "visitons", "Cả A, B, C đều có thể dùng phù hợp"], answer: 3, explanation: "Cả 3 động từ đều hợp ngữ cảnh (aimer/adorer/visiter la ville)." },
+            { id: "L12_24", lesson: 12, originalNum: 24, question: "Le Château d'If se trouve sur une île, on y va _______ bateau.", options: ["en", "à", "par", "au"], answer: 0, explanation: "Phương tiện tàu thuyền cabin kín dùng en: en bateau." },
+            { id: "L12_25", lesson: 12, originalNum: 25, question: "Vous voulez aller au Vieux-Port ? _______ tout droit ! (thức mệnh lệnh ngôi vous)", options: ["Allez", "Va", "Allons", "Allez-vous"], answer: 0, explanation: "Mệnh lệnh ngôi vous của aller là Allez." },
+            { id: "L12_26", lesson: 12, originalNum: 26, question: "Địa danh nổi tiếng nào sau đây nằm ở Marseille?", options: ["Notre-Dame-de-la-Garde", "Le Vieux-Port", "Les Calanques", "Tất cả các địa danh trên"], answer: 3, explanation: "Tất cả các địa danh trên đều thuộc Marseille." },
+            { id: "L12_27", lesson: 12, originalNum: 27, question: "L'office de tourisme se trouve au coin _______ la rue de Vienne et de la place d'Italie.", options: ["du", "de", "de la", "des"], answer: 1, explanation: "Cụm vị trí: au coin de la rue... (de giữ nguyên trước la rue)." },
+            { id: "L12_28", lesson: 12, originalNum: 28, question: "– Tu vas à Marseille comment ? – J'_______ vais en train.", options: ["en", "y", "le", "la"], answer: 1, explanation: "Đại từ y thay thế cho địa điểm à Marseille." },
+            { id: "L12_29", lesson: 12, originalNum: 29, question: "Cụm từ \"office de tourisme\" trong tiếng Pháp có nghĩa là:", options: ["Văn phòng thông tin du lịch", "Bưu điện thành phố", "Nhà ga trung tâm", "Khách sạn nhà hàng"], answer: 0, explanation: "office de tourisme = Văn phòng thông tin du lịch." },
+            { id: "L12_30", lesson: 12, originalNum: 30, question: "Lời chào kết thúc bưu thiếp thân mật thường dùng từ nào?", options: ["Bises / Bisous", "Bonjour", "Monsieur", "Pardon"], answer: 0, explanation: "Lời chúc kết thúc bưu thiếp thân mật (Bises / Bisous)." },
+
+            // ================= LEÇON 13 – UN ALLER SIMPLE (15 CÂU) =================
+            { id: "L13_1", lesson: 13, originalNum: 1, question: "Câu hỏi giờ thông dụng trong tiếng Pháp là:", options: ["Quelle heure est-il ?", "Quel heure est-il ?", "Combien d'heures est-il ?", "Comment heure est-il ?"], answer: 0, explanation: "Câu hỏi giờ chuẩn: Quelle heure est-il ? (heure là giống cái)." },
+            { id: "L13_2", lesson: 13, originalNum: 2, question: "Cách nói 8h15 trong tiếng Pháp là:", options: ["Il est huit heures et quart.", "Il est huit heures et demi.", "Il est huit heures moins le quart.", "Il est huit heures quinze minutes."], answer: 0, explanation: "15 phút = et quart." },
+            { id: "L13_3", lesson: 13, originalNum: 3, question: "Cách nói 9h45 (10h kém 15) trong tiếng Pháp là:", options: ["Il est neuf heures et quart.", "Il est dix heures moins le quart.", "Il est dix heures et quart.", "Il est neuf heures moins le quart."], answer: 1, explanation: "9h45 = 10h kém 15 (dix heures moins le quart)." },
+            { id: "L13_4", lesson: 13, originalNum: 4, question: "Mẫu câu lịch sự khi mua vé tàu: \"Tôi muốn một vé...\" là:", options: ["Je veux un billet...", "Je prends un billet...", "Je voudrais un billet...", "J'ai un billet..."], answer: 2, explanation: "Lời yêu cầu lịch sự: Je voudrais... (Tôi muốn...)." },
+            { id: "L13_5", lesson: 13, originalNum: 5, question: "Cụm từ \"un billet aller simple\" có nghĩa là:", options: ["Vé khứ hồi", "Vé một chiều", "Vé xe buýt", "Vé tháng"], answer: 1, explanation: "un aller simple = vé một chiều." },
+            { id: "L13_6", lesson: 13, originalNum: 6, question: "Cụm từ \"un billet aller-retour\" có nghĩa là:", options: ["Vé một chiều", "Vé khứ hồi", "Vé giảm giá", "Vé máy bay"], answer: 1, explanation: "un aller-retour = vé khứ hồi." },
+            { id: "L13_7", lesson: 13, originalNum: 7, question: "Chia động từ partir ở ngôi je: \"Je _______ à 7 heures.\"", options: ["pars", "part", "partons", "partez"], answer: 0, explanation: "Chia động từ partir ngôi je → pars." },
+            { id: "L13_8", lesson: 13, originalNum: 8, question: "Chia động từ partir ở ngôi nous: \"Nous _______ mardi prochain.\"", options: ["part", "pars", "partons", "partent"], answer: 2, explanation: "Chia động từ partir ngôi nous → partons." },
+            { id: "L13_9", lesson: 13, originalNum: 9, question: "Chia động từ prendre ở ngôi ils/elles: \"Elles _______ le train de 8h46.\"", options: ["prend", "prenons", "prenez", "prennent"], answer: 3, explanation: "Chia động từ prendre ngôi ils/elles → prennent." },
+            { id: "L13_10", lesson: 13, originalNum: 10, question: "Khi một chuyến tàu đã hết chỗ, nhân viên bán vé sẽ nói:", options: ["Le train est libre.", "Le train est complet.", "Le train est parti.", "Le train est cher."], answer: 1, explanation: "Chuyến tàu hết chỗ = Le train est complet." },
+            { id: "L13_11", lesson: 13, originalNum: 11, question: "_______ est-ce que vous partez ? – Mardi prochain.", options: ["Où", "Quand", "Comment", "Pourquoi"], answer: 1, explanation: "Hỏi mốc thời gian (Mardi prochain) → dùng Quand." },
+            { id: "L13_12", lesson: 13, originalNum: 12, question: "Ngày nằm giữa mardi (thứ Ba) và jeudi (thứ Năm) là:", options: ["lundi", "mercredi", "vendredi", "samedi"], answer: 1, explanation: "Thứ Tư = mercredi (giữa thứ Ba mardi và thứ Năm jeudi)." },
+            { id: "L13_13", lesson: 13, originalNum: 13, question: "Il est 12h00 (trưa), người Pháp nói:", options: ["Il est minuit.", "Il est midi.", "Il est douze heures.", "Cả B và C đều đúng."], answer: 3, explanation: "12h trưa có thể nói là Il est midi hoặc Il est 12 heures." },
+            { id: "L13_14", lesson: 13, originalNum: 14, question: "Le TGV à destination de Marseille part _______ voie 3. (Chỉ số số đường ray/băng chuyền)", options: ["en", "voie", "sur", "à"], answer: 1, explanation: "Khi thông báo đường ray xuất phát: partir voie 3 / voie 7." },
+            { id: "L13_15", lesson: 13, originalNum: 15, question: "Je voudrais un billet en _______ classe. (Hạng nhì)", options: ["premier", "deuxième", "deux", "second"], answer: 1, explanation: "en deuxième classe (hạng nhì / hạng 2)." },
+
+            // ================= LEÇON 14 – À LONDRES (15 CÂU) =================
+            { id: "L14_16", lesson: 14, originalNum: 16, question: "Qu'est-ce que vous _______ dans la vie ? (Hỏi nghề nghiệp, ngôi vous)", options: ["fais", "fait", "faisons", "faites"], answer: 3, explanation: "Chia động từ faire ngôi vous → faites." },
+            { id: "L14_17", lesson: 14, originalNum: 17, question: "Nous _______ du cinéma et du théâtre.", options: ["faisons", "faites", "font", "fais"], answer: 0, explanation: "Chia động từ faire ngôi nous → faisons." },
+            { id: "L14_18", lesson: 14, originalNum: 18, question: "Qu'est-ce qu'ils _______ le week-end ?", options: ["fais", "fait", "faisons", "font"], answer: 3, explanation: "Chia động từ faire ngôi ils/elles → font." },
+            { id: "L14_19", lesson: 14, originalNum: 19, question: "Chuyển câu hỏi \"Tu habites où ?\" sang dạng dùng est-ce que:", options: ["Où est-ce que tu habites ?", "Est-ce que où tu habites ?", "Où tu habites est-ce que ?", "Est-ce que tu habites où ?"], answer: 0, explanation: "Đưa từ hỏi lên đầu + est-ce que + S + V: Où est-ce que tu habites ?" },
+            { id: "L14_20", lesson: 14, originalNum: 20, question: "Chuyển câu hỏi \"Tu fais quoi ?\" sang dạng dùng est-ce que:", options: ["Quoi est-ce que tu fais ?", "Qu'est-ce que tu fais ?", "Est-ce que tu fais quoi ?", "Que tu fais est-ce que ?"], answer: 1, explanation: "quoi biến thành Qu'est-ce que khi đứng đầu câu hỏi." },
+            { id: "L14_21", lesson: 14, originalNum: 21, question: "Hình thức giống cái của nghề nghiệp \"informaticien\" là:", options: ["informaticienne", "informaticieuse", "informatictrice", "informaticine"], answer: 0, explanation: "Đuôi -ien chuyển sang giống cái thành -ienne (informaticienne)." },
+            { id: "L14_22", lesson: 14, originalNum: 22, question: "Hình thức giống cái của nghề nghiệp \"acteur\" là:", options: ["acteuse", "actrice", "actienne", "acteure"], answer: 1, explanation: "Đuôi -teur chuyển sang giống cái thành -trice (actrice)." },
+            { id: "L14_23", lesson: 14, originalNum: 23, question: "Hình thức giống cái của nghề nghiệp \"serveur\" là:", options: ["serveuse", "servitrice", "serveure", "servienne"], answer: 0, explanation: "Đuôi -eur chuyển sang giống cái thành -euse (serveuse)." },
+            { id: "L14_24", lesson: 14, originalNum: 24, question: "Il travaille ba ngày một tuần: \"Il travaille trois jours _______ semaine.\"", options: ["par", "en", "pour", "dans"], answer: 0, explanation: "Tần suất thời gian: 3 jours par semaine (3 ngày mỗi tuần)." },
+            { id: "L14_25", lesson: 14, originalNum: 25, question: "Diễn tả lịch trình từ thứ Hai đến thứ Tư: \"Je vais à Paris _______ lundi _______ mercredi.\"", options: ["de... à", "du... au", "en... en", "par... par"], answer: 1, explanation: "Khoảng thời gian từ... đến... với ngày trong tuần dùng du... au..." },
+            { id: "L14_26", lesson: 14, originalNum: 26, question: "Trái nghĩa với từ \"tard\" (trễ/muộn) là:", options: ["tôt", "vite", "seulement", "après"], answer: 0, explanation: "Trái nghĩa với tard (trễ) là tôt (sớm)." },
+            { id: "L14_27", lesson: 14, originalNum: 27, question: "J'y vais _______ le mardi, pas les autres jours. (Chỉ duy nhất)", options: ["seulement", "aussi", "toujours", "très"], answer: 0, explanation: "seulement = chỉ, duy nhất." },
+            { id: "L14_28", lesson: 14, originalNum: 28, question: "Cụm từ diễn tả sự ngạc nhiên khi bất ngờ gặp lại bạn bè:", options: ["Quelle surprise !", "Quel dommage !", "Quel prix !", "Quelle heure !"], answer: 0, explanation: "Quelle surprise ! = Thật là một sự ngạc nhiên / Thật bất ngờ!" },
+            { id: "L14_29", lesson: 14, originalNum: 29, question: "Farid travaille à Paris, mais il habite à Vendôme. Il prend le _______ pour aller travailler.", options: ["TGV", "bus", "vélo", "taxi"], answer: 0, explanation: "Tàu cao tốc đi lại giữa các thành phố = TGV." },
+            { id: "L14_30", lesson: 14, originalNum: 30, question: "Le jeudi, il ne va pas au bureau, il travaille _______ la maison.", options: ["en", "à", "chez", "dans"], answer: 1, explanation: "Làm việc tại nhà = travailler à la maison." },
+
+            // ================= LEÇON 15 – LE DIMANCHE MATIN (15 CÂU) =================
+            { id: "L15_1", lesson: 15, originalNum: 1, question: "Qu'est-ce que tu fais le dimanche matin ? – Je _______ tard, vers 10 heures.", options: ["me lève", "te lèves", "se lève", "nous levons"], answer: 0, explanation: "Động từ phản thân se lever ngôi je → je me lève." },
+            { id: "L15_2", lesson: 15, originalNum: 2, question: "Le dimanche, Paul se réveille à 8h, puis il _______ dans la salle de bains.", options: ["te laves", "se lave", "me lave", "vous lavez"], answer: 1, explanation: "Động từ phản thân se laver ngôi il → il se lave." },
+            { id: "L15_3", lesson: 15, originalNum: 3, question: "Après la douche, je _______ pour sortir avec mes amis.", options: ["t'habilles", "s'habille", "m'habille", "nous habillons"], answer: 2, explanation: "Động từ phản thân s'habiller ngôi je → je m'habille." },
+            { id: "L15_4", lesson: 15, originalNum: 4, question: "L'après-midi, nous _______ devant la télévision.", options: ["nous reposons", "vous reposez", "se reposent", "me repose"], answer: 0, explanation: "Động từ phản thân se reposer ngôi nous → nous nous reposons." },
+            { id: "L15_5", lesson: 15, originalNum: 5, question: "Ma sœur adore la musique, elle joue _______ guitare.", options: ["du", "de la", "au", "à la"], answer: 1, explanation: "Nhạc cụ đi với động từ jouer dùng de: jouer de la guitare." },
+            { id: "L15_6", lesson: 15, originalNum: 6, question: "Thomas joue _______ tennis tous les samedis matin.", options: ["au", "du", "à la", "de la"], answer: 0, explanation: "Môn thể thao đi với động từ jouer dùng à: jouer au tennis (à + le = au)." },
+            { id: "L15_7", lesson: 15, originalNum: 7, question: "Les enfants font _______ natation à la piscine municipale.", options: ["du", "au", "de la", "à la"], answer: 2, explanation: "Môn thể thao đi với động từ faire dùng de: faire de la natation." },
+            { id: "L15_8", lesson: 15, originalNum: 8, question: "Mon père fait _______ footing tous les matins dans le parc.", options: ["du", "de la", "au", "des"], answer: 0, explanation: "Môn thể thao đi với động từ faire: faire du footing (de + le = du)." },
+            { id: "L15_9", lesson: 15, originalNum: 9, question: "Ils jouent _______ football avec leurs copains de classe.", options: ["du", "à la", "aux", "au"], answer: 3, explanation: "jouer au football (à + le = au)." },
+            { id: "L15_10", lesson: 15, originalNum: 10, question: "Je _______ le journal tous les matins au petit-déjeuner. (Động từ lire)", options: ["lis", "lit", "lisons", "lisent"], answer: 0, explanation: "Chia động từ lire ngôi je → je lis." },
+            { id: "L15_11", lesson: 15, originalNum: 11, question: "Nous _______ une lettre à nos grands-parents. (Động từ écrire)", options: ["écris", "écrivons", "écrivez", "écrivent"], answer: 1, explanation: "Chia động từ écrire ngôi nous → nous écrivons." },
+            { id: "L15_12", lesson: 15, originalNum: 12, question: "Qu'est-ce que vous _______ comme livres ? (Động từ lire)", options: ["lisez", "lisons", "lisent", "lis"], answer: 0, explanation: "Chia động từ lire ngôi vous → vous lisez." },
+            { id: "L15_13", lesson: 15, originalNum: 13, question: "Diễn tả thói quen lặp đi lặp lại vào mọi thứ Bảy hàng tuần: \"Je vais au marché _______.\"", options: ["samedi", "le samedi", "un samedi", "ce samedi"], answer: 1, explanation: "le + thứ trong tuần diễn tả thói quen lặp lại mọi tuần (le samedi = tous les samedis)." },
+            { id: "L15_14", lesson: 15, originalNum: 14, question: "Cụm từ nào trong tiếng Pháp có nghĩa là \"dọn dẹp nhà cửa\"?", options: ["faire les courses", "faire la cuisine", "faire le ménage", "faire la fête"], answer: 2, explanation: "faire le ménage (dọn dẹp nhà cửa)." },
+            { id: "L15_15", lesson: 15, originalNum: 15, question: "Cụm từ nào có nghĩa là \"đi chợ / mua sắm nhu yếu phẩm\"?", options: ["faire les courses", "faire des études", "faire du sport", "faire attention"], answer: 0, explanation: "faire les courses (đi chợ / mua sắm đồ dùng sinh hoạt)." },
+
+            // ================= LEÇON 16 – UNE JOURNÉE AVEC LAURE MANAUDOU (15 CÂU) =================
+            { id: "L16_16", lesson: 16, originalNum: 16, question: "Laure Manaudou est une grande championne française de _______.", options: ["natation", "tennis", "judo", "gymnastique"], answer: 0, explanation: "Laure Manaudou là vận động viên bơi lội (natation)." },
+            { id: "L16_17", lesson: 16, originalNum: 17, question: "À 6 heures du matin, son réveil sonne et elle _______.", options: ["se couche", "se lève", "se repose", "se détend"], answer: 1, explanation: "Thức dậy ra khỏi giường = se lever." },
+            { id: "L16_18", lesson: 16, originalNum: 18, question: "L'entraînement de natation commence _______ 6 h 30.", options: ["en", "de", "à", "pour"], answer: 2, explanation: "Chỉ mốc thời gian bắt đầu = à 6h30." },
+            { id: "L16_19", lesson: 16, originalNum: 19, question: "Elle s'entraîne _______ 15 heures _______ 18 heures l'après-midi.", options: ["de... à", "du... au", "à... de", "en... en"], answer: 0, explanation: "Chỉ khoảng thời gian từ... đến... = de... à... (de 15h à 18h)." },
+            { id: "L16_20", lesson: 16, originalNum: 20, question: "_______, elle prend son petit-déjeuner, et ensuite elle va à la piscine. (Từ nối trình tự: Đầu tiên)", options: ["Après", "Enfin", "Jamais", "D'abord"], answer: 3, explanation: "Từ nối liệt kê thứ tự bắt đầu = D'abord (Trước tiên / Đầu tiên)." },
+            { id: "L16_21", lesson: 16, originalNum: 21, question: "Le soir, pour se _______, Laure lit un livre ou écoute de la musique. (Thư giãn)", options: ["détendre", "réveiller", "lever", "laver"], answer: 0, explanation: "se détendre (thư giãn)." },
+            { id: "L16_22", lesson: 16, originalNum: 22, question: "À quelle heure est-ce qu'elle _______ le soir ? – Vers 22 heures. (Đi ngủ)", options: ["se lève", "se couche", "s'habille", "se réveille"], answer: 1, explanation: "se coucher (đi ngủ)." },
+            { id: "L16_23", lesson: 16, originalNum: 23, question: "Le dimanche, elle ne s'entraîne pas, elle _______ toute la journée.", options: ["se repose", "se réveille", "se lave", "s'habille"], answer: 0, explanation: "se reposer (nghỉ ngơi)." },
+            { id: "L16_24", lesson: 16, originalNum: 24, question: "Cụm từ \"avoir du temps libre\" có nghĩa là:", options: ["Đúng giờ", "Có thời gian rảnh", "Mất thời gian", "Bận rộn"], answer: 1, explanation: "avoir du temps libre = Có thời gian rảnh." },
+            { id: "L16_25", lesson: 16, originalNum: 25, question: "L'après-midi, Alexandre _______ un peu, lit le journal et regarde la télé.", options: ["te reposes", "me repose", "se repose", "nous reposons"], answer: 2, explanation: "Động từ phản thân ngôi il (Alexandre) → il se repose." },
+            { id: "L16_26", lesson: 16, originalNum: 26, question: "Đặt câu hỏi thời gian thức dậy: \"_______ est-ce que tu te lèves le matin ?\"", options: ["À quelle heure", "Où", "Combien", "Pourquoi"], answer: 0, explanation: "Hỏi thời điểm / giờ giấc cụ thể = À quelle heure... ?" },
+            { id: "L16_27", lesson: 16, originalNum: 27, question: "Động từ phản thân nào có nghĩa là \"thức dậy / tỉnh giấc\"?", options: ["se réveiller", "se coucher", "s'habiller", "se laver"], answer: 0, explanation: "se réveiller (thức giấc / tỉnh giấc)." },
+            { id: "L16_28", lesson: 16, originalNum: 28, question: "Laure Manaudou passe plusieurs heures par jour dans le bassin pour _______. (Luyện tập)", options: ["se reposer", "s'entraîner", "se coucher", "s'habiller"], answer: 1, explanation: "s'entraîner (luyện tập / rèn luyện)." },
+            { id: "L16_29", lesson: 16, originalNum: 29, question: "Cụm từ \"emploi du temps\" trong tiếng Pháp có nghĩa là:", options: ["Thời gian biểu / Lịch trình công việc", "Bảng lương", "Hợp đồng lao động", "Đơn nghỉ phép"], answer: 0, explanation: "emploi du temps = Thời gian biểu / Lịch trình công việc." },
+            { id: "L16_30", lesson: 16, originalNum: 30, question: "Le week-end, elle aime _______ avec ses amis pour aller au cinéma.", options: ["sortir", "dort", "partis", "rentres"], answer: 0, explanation: "Sau động từ yêu thích (aimer), động từ sau ở dạng nguyên mẫu → sortir." },
+
+            // ================= LEÇON 17 – ON FAIT DES CRÊPES ? (15 CÂU) =================
+            { id: "L17_1", lesson: 17, originalNum: 1, question: "Pour faire des crêpes, il faut du lait, de la farine et _______ œufs.", options: ["du", "de la", "des", "de l'"], answer: 2, explanation: "œufs là danh từ số nhiều → mạo từ bộ phận des." },
+            { id: "L17_2", lesson: 17, originalNum: 2, question: "Le matin, je bois _______ café au lait.", options: ["du", "de la", "de l'", "des"], answer: 0, explanation: "café là danh từ giống đực số ít → du." },
+            { id: "L17_3", lesson: 17, originalNum: 3, question: "Elle mange _______ viande et des légumes au dîner.", options: ["du", "de la", "de l'", "des"], answer: 1, explanation: "viande là danh từ giống cái số ít → de la." },
+            { id: "L17_4", lesson: 17, originalNum: 4, question: "Est-ce qu'il y a _______ eau minérale dans le réfrigérateur ?", options: ["du", "de la", "de l'", "des"], answer: 2, explanation: "eau bắt đầu bằng nguyên âm → de l'." },
+            { id: "L17_5", lesson: 17, originalNum: 5, question: "Dạng phủ định của câu \"Je bois du thé le matin\" là: \"Je ne bois pas _______ thé le matin.\"", options: ["du", "de", "de la", "des"], answer: 1, explanation: "Trong câu phủ định, mạo từ bộ phận (du, de la, des) chuyển thành de (trước phụ âm)." },
+            // Ưu tiên đính chính rõ ràng từ tài liệu: Đáp án chuẩn là A (de)
+            { id: "L17_6", lesson: 17, originalNum: 6, question: "Nous n'avons pas _______ farine pour faire ce gâteau.", options: ["de", "d'", "de la", "des"], answer: 0, explanation: "farine bắt đầu bằng phụ âm f nên trong câu phủ định dùng de (Đính chính từ tài liệu: Đáp án đúng là A. de)." },
+            { id: "L17_7", lesson: 17, originalNum: 7, question: "Achète une bouteille _______ cidre, s'il te plaît !", options: ["du", "de", "de la", "des"], answer: 1, explanation: "Danh từ đi sau từ chỉ số lượng / vật chứa (une bouteille de...) dùng de." },
+            { id: "L17_8", lesson: 17, originalNum: 8, question: "Je voudrais un kilo _______ pommes de terre.", options: ["de", "des", "du", "de la"], answer: 0, explanation: "Từ chỉ số lượng/trọng lượng (un kilo de...) đi với de." },
+            { id: "L17_9", lesson: 17, originalNum: 9, question: "Chia động từ boire ở ngôi nous: \"Nous _______ de l'eau à table.\"", options: ["buvons", "buvez", "boivent", "bois"], answer: 0, explanation: "Động từ boire ngôi nous → buvons." },
+            { id: "L17_10", lesson: 17, originalNum: 10, question: "Chia động từ boire ở ngôi ils/elles: \"Elles _______ du jus de fruit.\"", options: ["bois", "buvons", "boivent", "buvez"], answer: 2, explanation: "Động từ boire ngôi ils/elles → boivent." },
+            { id: "L17_11", lesson: 17, originalNum: 11, question: "Chia động từ manger ở ngôi nous: \"Nous _______ du poisson le vendredi.\"", options: ["mangons", "mangeons", "mangez", "mangent"], answer: 1, explanation: "Động từ manger ngôi nous phải giữ chữ e: mangeons." },
+            { id: "L17_12", lesson: 17, originalNum: 12, question: "Chia động từ acheter ở ngôi je: \"J'_______ des œufs et du beurre.\"", options: ["achète", "achetons", "achetez", "achètent"], answer: 0, explanation: "Động từ acheter ngôi je → j'achète." },
+            { id: "L17_13", lesson: 17, originalNum: 13, question: "Cụm từ \"une livre de farine\" tương đương với khối lượng nào?", options: ["250 grammes", "500 grammes", "1000 grammes (1 kilo)", "100 grammes"], answer: 1, explanation: "une livre = 500g (nửa cân)." },
+            { id: "L17_14", lesson: 17, originalNum: 14, question: "Lễ hội truyền thống ăn bánh crêpe ở Pháp (ngày 2 tháng 2) được gọi là:", options: ["Noël", "La Chandeleur", "Pâques", "Le 14 Juillet"], answer: 1, explanation: "Lễ hội làm bánh crêpe = La Chandeleur (2/2)." },
+            { id: "L17_15", lesson: 17, originalNum: 15, question: "_______ de farine faut-il pour faire vingt crêpes ? – Il faut 500 grammes.", options: ["Comment", "Combien", "Quel", "Qu'est-ce que"], answer: 1, explanation: "Hỏi số lượng lượng từ → Combien de... ?" },
+
+            // ================= LEÇON 18 – IL EST COMMENT ? (15 CÂU) =================
+            { id: "L18_16", lesson: 18, originalNum: 16, question: "Hier, Fabien _______ fait les magasins pour acheter des vêtements de ski.", options: ["a", "est", "as", "suis"], answer: 0, explanation: "Trợ động từ avoir ngôi il (Fabien) → a (Fabien a fait)." },
+            { id: "L18_17", lesson: 18, originalNum: 17, question: "Tu _______ acheté des chaussures de ski samedi dernier ?", options: ["es", "as", "a", "est"], answer: 1, explanation: "Trợ động từ avoir ngôi tu → as (Tu as acheté)." },
+            { id: "L18_18", lesson: 18, originalNum: 18, question: "Qu'est-ce que vous avez _______ hier soir ? – Nous avons dîné au restaurant.", options: ["fait", "fais", "faire", "faites"], answer: 0, explanation: "Quá khứ phân từ của faire là fait (Qu'est-ce que vous avez fait ?)." },
+            { id: "L18_19", lesson: 18, originalNum: 19, question: "Quá khứ phân từ (participe passé) của động từ prendre là:", options: ["prend", "prenez", "pris", "prendu"], answer: 2, explanation: "Quá khứ phân từ của prendre là pris." },
+            { id: "L18_20", lesson: 18, originalNum: 20, question: "Quá khứ phân từ (participe passé) của động từ boire là:", options: ["bu", "boit", "buvais", "bori"], answer: 0, explanation: "Quá khứ phân từ của boire là bu." },
+            { id: "L18_21", lesson: 18, originalNum: 21, question: "Quá khứ phân từ (participe passé) của động từ écrire là:", options: ["écris", "écrit", "écrivez", "écrira"], answer: 1, explanation: "Quá khứ phân từ của écrire là écrit." },
+            { id: "L18_22", lesson: 18, originalNum: 22, question: "Quá khứ phân từ (participe passé) của động từ voir là:", options: ["voi", "voyons", "vu", "voiré"], answer: 2, explanation: "Quá khứ phân từ của voir là vu." },
+            { id: "L18_23", lesson: 18, originalNum: 23, question: "Dạng phủ định ở thì Passé composé: \"Nous _______ pris de dessert.\"", options: ["n'avons pas", "avons ne pas", "pas n'avons", "ne pas avons"], answer: 0, explanation: "ne... pas kẹp quanh trợ động từ: nous n'avons pas pris." },
+            { id: "L18_24", lesson: 18, originalNum: 24, question: "Chuyển câu hỏi thân mật \"Tu as fait quoi ?\" sang dạng dùng qu'est-ce que:", options: ["Qu'est-ce que tu as fait ?", "Quoi est-ce que tu as fait ?", "Est-ce que tu as fait quoi ?", "Que tu as fait quoi ?"], answer: 0, explanation: "quoi ở cuối câu chuyển thành Qu'est-ce que ở đầu câu." },
+            { id: "L18_25", lesson: 18, originalNum: 25, question: "Chuyển câu hỏi \"Vous avez dîné où ?\" sang dạng dùng où est-ce que:", options: ["Où est-ce que vous avez dîné ?", "Où vous avez dîné est-ce que ?", "Est-ce que vous avez dîné où ?", "Vous avez dîné où est-ce que ?"], answer: 0, explanation: "où đứng đầu + est-ce que + S + V." },
+            { id: "L18_26", lesson: 18, originalNum: 26, question: "Dạng tính từ beau đi trước danh từ giống đực số ít bắt đầu bằng nguyên âm (homme):", options: ["beau", "bel", "belle", "beaux"], answer: 1, explanation: "Trước danh từ giống đực số ít bắt đầu bằng nguyên âm (homme) dùng bel." },
+            { id: "L18_27", lesson: 18, originalNum: 27, question: "\"C'est un _______ pull.\" / \"Ce sont des _______ chaussures.\"", options: ["beau / belles", "bel / beaux", "belle / beaux", "beaux / belle"], answer: 0, explanation: "un beau pull (giống đực) / des belles chaussures (giống cái số nhiều)." },
+            { id: "L18_28", lesson: 18, originalNum: 28, question: "Fabien a mangé une pizza, mais sa sœur a pris des _______.", options: ["pâtes", "café", "eau", "beurre"], answer: 0, explanation: "Fabien ăn pizza, chị gái ăn mì (des pâtes)." },
+            { id: "L18_29", lesson: 18, originalNum: 29, question: "Cụm từ nào dùng để hỏi nhận xét về hình dáng, đặc điểm hay chất lượng của một món đồ/món ăn?", options: ["Il est comment ?", "Il est combien ?", "C'est par où ?", "Quelle heure est-il ?"], answer: 0, explanation: "Hỏi nhận xét / đặc điểm món đồ / món ăn = Il est comment ?" },
+            { id: "L18_30", lesson: 18, originalNum: 30, question: "Chuyển câu sang dạng quá khứ: \"Aujourd'hui, j'achète un pull.\" → \"Hier, j'_______ un pull.\"", options: ["ai acheté", "suis acheté", "as acheté", "achète"], answer: 0, explanation: "Passé composé của acheter ngôi je → j'ai acheté." }
+        ];
+
+        // =========================================================================
+        // 2. QUẢN LÝ TRẠNG THÁI & LOCALSTORAGE
+        // =========================================================================
+        const STORAGE_KEY = 'ntaxi1_french_quiz_state_v1';
+
+        let userStats = {
+            completedQuestions: {}, // { [questionId]: { isCorrect: boolean, timestamp: number } }
+            history: [],            // [{ id, date, modeTitle, total, correct, wrong, unanswered, score10, durationSec }]
+            lastScore10: null
+        };
+
+        let quizSession = {
+            active: false,
+            mode: 'lesson',         // 'lesson', 'group', 'random', 'exam'
+            modeTitle: '',
+            isExam: false,
+            questions: [],          // Mảng các object câu hỏi đã chuẩn bị cho phiên làm bài
+            userAnswers: {},        // { [index]: selectedOptionIndex (0..3) }
+            currentIndex: 0,
+            timerInterval: null,
+            remainingSeconds: 0,
+            startTime: null,
+            finishedResult: null,
+            reviewFilter: 'all'     // 'all', 'correct', 'wrong', 'unanswered'
+        };
+
+        let headerCollapsed = false;
+
+        function loadStats() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    userStats = {
+                        completedQuestions: parsed.completedQuestions || {},
+                        history: parsed.history || [],
+                        lastScore10: parsed.lastScore10 !== undefined ? parsed.lastScore10 : null
+                    };
+                }
+            } catch (e) {
+                console.error("Lỗi đọc LocalStorage:", e);
+            }
+        }
+
+        function saveStats() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(userStats));
+            } catch (e) {
+                console.error("Lỗi lưu LocalStorage:", e);
+            }
+        }
+
+        // =========================================================================
+        // 3. TIỆN ÍCH GIAO DIỆN & MODAL
+        // =========================================================================
+        function showModal(title, message, buttons) {
+            const modal = document.getElementById('custom-modal');
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            const actionsEl = document.getElementById('modal-actions');
+            actionsEl.innerHTML = '';
+
+            buttons.forEach(btn => {
+                const b = document.createElement('button');
+                b.textContent = btn.text;
+                b.className = btn.primary
+                    ? 'px-4 py-2.5 rounded-xl bg-pastel-primary hover:bg-pastel-primaryHover text-white font-medium text-sm transition cursor-pointer'
+                    : 'px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-sm transition cursor-pointer';
+                b.onclick = () => {
+                    closeModal();
+                    if (btn.onClick) btn.onClick();
+                };
+                actionsEl.appendChild(b);
+            });
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleHeader() {
+            headerCollapsed = !headerCollapsed;
+            const content = document.getElementById('header-content');
+            const text = document.getElementById('toggle-header-text');
+            const icon = document.getElementById('toggle-header-icon');
+
+            if (headerCollapsed) {
+                content.style.height = '0px';
+                content.style.opacity = '0';
+                text.textContent = 'Mở menu';
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.style.height = '64px';
+                content.style.opacity = '1';
+                text.textContent = 'Thu gọn';
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        function updateActiveNav(route) {
+            ['home', 'modes', 'progress'].forEach(id => {
+                const el = document.getElementById(`nav-${id}`);
+                if (!el) return;
+                if (id === route) {
+                    el.classList.add('bg-pastel-primaryLight', 'text-pastel-primaryHover', 'font-semibold');
+                    el.classList.remove('text-slate-600');
+                } else {
+                    el.classList.remove('bg-pastel-primaryLight', 'text-pastel-primaryHover', 'font-semibold');
+                    el.classList.add('text-slate-600');
+                }
+            });
+        }
+
+        // =========================================================================
+        // 4. ĐIỀU HƯỚNG & KHỞI TẠO PHIÊN LÀM BÀI
+        // =========================================================================
+        function navigateTo(view) {
+            // Nếu đang làm bài thi hoặc luyện tập chưa nộp bài, cảnh báo nhẹ
+            if (quizSession.active && !quizSession.finishedResult && view !== 'quiz') {
+                showModal(
+                    "Rời khỏi bài làm?",
+                    "Bạn đang trong quá trình làm bài. Nếu rời đi bây giờ, bài làm hiện tại sẽ không được tính điểm.",
+                    [
+                        { text: "Tiếp tục làm bài", primary: true },
+                        {
+                            text: "Rời khỏi",
+                            primary: false,
+                            onClick: () => {
+                                stopTimer();
+                                quizSession.active = false;
+                                renderView(view);
+                            }
+                        }
+                    ]
+                );
+                return;
+            }
+            renderView(view);
+        }
+
+        function renderView(view) {
+            const container = document.getElementById('main-container');
+            updateActiveNav(view);
+
+            switch (view) {
+                case 'home':
+                    renderHomeView(container);
+                    break;
+                case 'modes':
+                    renderModesView(container);
+                    break;
+                case 'quiz':
+                    renderQuizView(container);
+                    break;
+                case 'result':
+                    renderResultView(container);
+                    break;
+                case 'review':
+                    renderReviewView(container);
+                    break;
+                case 'progress':
+                    renderProgressView(container);
+                    break;
+                default:
+                    renderHomeView(container);
+            }
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        /**
+         * Chuẩn bị câu hỏi cho phiên làm bài:
+         * - Nếu shuffleOptions = true: trộn A, B, C, D và cập nhật chính xác chỉ số answer mới.
+         * - Nếu shuffleOptions = false: giữ nguyên thứ tự A, B, C, D như trong tài liệu gốc.
+         */
+        function prepareQuestions(rawQuestions, shuffleQuestions, shuffleOptions) {
+            let list = rawQuestions.map(q => ({
+                ...q,
+                options: [...q.options],
+                correctIndex: q.answer
+            }));
+
+            if (shuffleQuestions) {
+                list = shuffleArray(list);
+            }
+
+            if (shuffleOptions) {
+                list = list.map(q => {
+                    const indexedOptions = q.options.map((text, idx) => ({
+                        text,
+                        isCorrect: idx === q.correctIndex
+                    }));
+                    const shuffled = shuffleArray(indexedOptions);
+                    return {
+                        ...q,
+                        options: shuffled.map(o => o.text),
+                        correctIndex: shuffled.findIndex(o => o.isCorrect)
+                    };
+                });
+            }
+
+            return list;
+        }
+
+        function startQuiz({ mode, modeTitle, questions, isExam = false, examMinutes = 0, shuffleQuestions = false, shuffleOptions = false, startIndex = 0 }) {
+            if (!questions || questions.length === 0) {
+                showModal("Không có câu hỏi", "Vui lòng chọn phạm vi có ít nhất 1 câu hỏi.", [{ text: "Đã hiểu", primary: true }]);
+                return;
+            }
+
+            stopTimer();
+            const prepared = prepareQuestions(questions, shuffleQuestions, shuffleOptions);
+
+            quizSession = {
+                active: true,
+                mode,
+                modeTitle,
+                isExam,
+                questions: prepared,
+                userAnswers: {},
+                currentIndex: startIndex,
+                timerInterval: null,
+                remainingSeconds: isExam ? examMinutes * 60 : 0,
+                startTime: Date.now(),
+                finishedResult: null,
+                reviewFilter: 'all',
+                lastConfig: { mode, modeTitle, questions, isExam, examMinutes, shuffleQuestions, shuffleOptions }
+            };
+
+            if (isExam && examMinutes > 0) {
+                startTimer();
+            }
+
+            renderView('quiz');
+        }
+
+        function startTimer() {
+            stopTimer();
+            quizSession.timerInterval = setInterval(() => {
+                quizSession.remainingSeconds--;
+                const timerEl = document.getElementById('exam-timer-display');
+                if (timerEl) {
+                    timerEl.textContent = formatTime(quizSession.remainingSeconds);
+                    if (quizSession.remainingSeconds <= 60) {
+                        timerEl.classList.add('text-red-600', 'animate-pulse');
+                    }
+                }
+                if (quizSession.remainingSeconds <= 0) {
+                    stopTimer();
+                    finishQuiz(true);
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (quizSession.timerInterval) {
+                clearInterval(quizSession.timerInterval);
+                quizSession.timerInterval = null;
+            }
+        }
+
+        function formatTime(totalSec) {
+            const mins = Math.floor(Math.max(0, totalSec) / 60);
+            const secs = Math.max(0, totalSec) % 60;
+            return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        // =========================================================================
+        // 5. MÀN HÌNH TRANG CHỦ (HOME)
+        // =========================================================================
+        function renderHomeView(container) {
+            const totalBank = QUESTION_BANK.length;
+            const completedCount = Object.keys(userStats.completedQuestions).length;
+            const correctTotal = Object.values(userStats.completedQuestions).filter(x => x.isCorrect).length;
+            const lastScoreDisplay = userStats.lastScore10 !== null ? `${userStats.lastScore10.toFixed(1)} / 10` : 'Chưa có';
+            const completionPct = Math.round((completedCount / totalBank) * 100);
+
+            container.innerHTML = `
+                <div class="fade-in space-y-6 sm:space-y-8">
+                    <!-- Banner chính -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xs border border-blue-100 relative overflow-hidden">
+                        <div class="absolute -right-12 -top-12 w-56 h-56 bg-pastel-primaryLight rounded-full opacity-60 pointer-events-none"></div>
+                        <div class="absolute right-24 -bottom-16 w-40 h-40 bg-pastel-accentLight rounded-full opacity-60 pointer-events-none"></div>
+
+                        <div class="relative z-10 max-w-2xl">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pastel-primaryLight text-pastel-primaryHover text-xs font-semibold mb-4">
+                                <span>🇫🇷</span> Giáo trình: Le Nouveau Taxi ! 1
+                            </span>
+                            <h2 class="text-2xl sm:text-4xl font-bold text-slate-800 tracking-tight mb-3">
+                                LUYỆN THI TIẾNG PHÁP A1
+                            </h2>
+                            <p class="text-slate-600 text-sm sm:text-base mb-6 leading-relaxed">
+                                Hệ thống ôn luyện trắc nghiệm bám sát nội dung và đáp án chuẩn từ <strong>Leçon 7 đến Leçon 18</strong>. Hỗ trợ luyện tập từng bài, trộn đề ngẫu nhiên và thi thử tính giờ.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3">
+                                <button onclick="navigateTo('modes')" class="px-6 py-3.5 rounded-2xl bg-pastel-primary hover:bg-pastel-primaryHover text-white font-semibold text-base shadow-sm hover:shadow transition flex items-center gap-2 cursor-pointer">
+                                    <span>BẮT ĐẦU LUYỆN TẬP</span>
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                                    </svg>
+                                </button>
+                                <button onclick="navigateTo('progress')" class="px-5 py-3.5 rounded-2xl bg-pastel-accentLight hover:bg-amber-200/70 text-amber-800 font-semibold text-sm sm:text-base transition cursor-pointer">
+                                    Xem tiến độ học tập
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Thẻ thống kê tổng quan -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-xs">
+                            <div class="text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">Phạm vi kiến thức</div>
+                            <div class="text-xl sm:text-2xl font-bold text-slate-800">Leçons 7–18</div>
+                            <div class="text-xs text-pastel-primaryHover mt-1 font-medium">12 bài học trọng tâm</div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-xs">
+                            <div class="text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">Tổng số câu hỏi</div>
+                            <div class="text-xl sm:text-2xl font-bold text-pastel-primary">${totalBank} câu</div>
+                            <div class="text-xs text-slate-500 mt-1">100% chuẩn tài liệu</div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-xs">
+                            <div class="text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">Số câu đã làm</div>
+                            <div class="text-xl sm:text-2xl font-bold text-slate-800">${completedCount} <span class="text-sm font-normal text-slate-400">/ ${totalBank}</span></div>
+                            <div class="w-full bg-slate-100 h-1.5 rounded-full mt-2 overflow-hidden">
+                                <div class="bg-pastel-primary h-full rounded-full" style="width: ${completionPct}%"></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-amber-100 shadow-xs">
+                            <div class="text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">Điểm số gần nhất</div>
+                            <div class="text-xl sm:text-2xl font-bold text-amber-600">${lastScoreDisplay}</div>
+                            <div class="text-xs text-slate-500 mt-1">Đúng ${correctTotal} câu tích lũy</div>
+                        </div>
+                    </div>
+
+                    <!-- Truy cập nhanh 4 chế độ -->
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-4">Chọn nhanh chế độ học</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div onclick="openModeTab('lesson')" class="bg-white hover:border-pastel-primary rounded-2xl p-5 border border-blue-100 shadow-xs cursor-pointer transition group">
+                                <div class="w-10 h-10 rounded-xl bg-pastel-primaryLight text-pastel-primaryHover flex items-center justify-center font-bold mb-3 group-hover:scale-105 transition">A</div>
+                                <h4 class="font-bold text-slate-800 mb-1">Luyện theo từng bài</h4>
+                                <p class="text-xs text-slate-500 leading-relaxed">Học tuần tự từng bài từ Leçon 7 đến Leçon 18, giữ nguyên thứ tự câu và đáp án.</p>
+                            </div>
+
+                            <div onclick="openModeTab('group')" class="bg-white hover:border-pastel-primary rounded-2xl p-5 border border-blue-100 shadow-xs cursor-pointer transition group">
+                                <div class="w-10 h-10 rounded-xl bg-pastel-primaryLight text-pastel-primaryHover flex items-center justify-center font-bold mb-3 group-hover:scale-105 transition">B</div>
+                                <h4 class="font-bold text-slate-800 mb-1">Luyện theo nhóm bài</h4>
+                                <p class="text-xs text-slate-500 leading-relaxed">Ôn tập theo cặp bài học (7–8, 9–10, 11–12...) hoặc toàn bộ 170 câu.</p>
+                            </div>
+
+                            <div onclick="openModeTab('random')" class="bg-white hover:border-amber-400 rounded-2xl p-5 border border-blue-100 shadow-xs cursor-pointer transition group">
+                                <div class="w-10 h-10 rounded-xl bg-pastel-accentLight text-amber-700 flex items-center justify-center font-bold mb-3 group-hover:scale-105 transition">C</div>
+                                <h4 class="font-bold text-slate-800 mb-1">Luyện tập ngẫu nhiên</h4>
+                                <p class="text-xs text-slate-500 leading-relaxed">Trộn thứ tự câu hỏi và trộn phương án A, B, C, D để tăng phản xạ ghi nhớ.</p>
+                            </div>
+
+                            <div onclick="openModeTab('exam')" class="bg-white hover:border-amber-400 rounded-2xl p-5 border border-blue-100 shadow-xs cursor-pointer transition group">
+                                <div class="w-10 h-10 rounded-xl bg-pastel-accentLight text-amber-700 flex items-center justify-center font-bold mb-3 group-hover:scale-105 transition">D</div>
+                                <h4 class="font-bold text-slate-800 mb-1">Kiểm tra như thi thật</h4>
+                                <p class="text-xs text-slate-500 leading-relaxed">Có đồng hồ đếm ngược, ẩn đáp án trong lúc làm và chấm điểm khi nộp bài.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 6. MÀN HÌNH CHỌN CHẾ ĐỘ LUYỆN TẬP (A, B, C, D)
+        // =========================================================================
+        let selectedModeTab = 'lesson';
+
+        function openModeTab(tab) {
+            selectedModeTab = tab;
+            navigateTo('modes');
+        }
+
+        function renderModesView(container) {
+            container.innerHTML = `
+                <div class="fade-in space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-800">Chế độ luyện tập</h2>
+                            <p class="text-sm text-slate-500">Chọn hình thức ôn luyện phù hợp với mục tiêu của bạn</p>
+                        </div>
+                    </div>
+
+                    <!-- Tabs 4 chế độ -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 bg-white p-2 rounded-2xl border border-blue-100 shadow-xs">
+                        <button onclick="switchModeTab('lesson')" class="py-3 px-4 rounded-xl text-sm font-semibold transition cursor-pointer ${selectedModeTab === 'lesson' ? 'bg-pastel-primary text-white shadow-xs' : 'text-slate-600 hover:bg-pastel-primaryLight'}">
+                            A. Theo từng bài
+                        </button>
+                        <button onclick="switchModeTab('group')" class="py-3 px-4 rounded-xl text-sm font-semibold transition cursor-pointer ${selectedModeTab === 'group' ? 'bg-pastel-primary text-white shadow-xs' : 'text-slate-600 hover:bg-pastel-primaryLight'}">
+                            B. Theo nhóm bài
+                        </button>
+                        <button onclick="switchModeTab('random')" class="py-3 px-4 rounded-xl text-sm font-semibold transition cursor-pointer ${selectedModeTab === 'random' ? 'bg-pastel-accent text-white shadow-xs' : 'text-slate-600 hover:bg-pastel-accentLight'}">
+                            C. Ngẫu nhiên
+                        </button>
+                        <button onclick="switchModeTab('exam')" class="py-3 px-4 rounded-xl text-sm font-semibold transition cursor-pointer ${selectedModeTab === 'exam' ? 'bg-pastel-accent text-white shadow-xs' : 'text-slate-600 hover:bg-pastel-accentLight'}">
+                            D. Thi thử tính giờ
+                        </button>
+                    </div>
+
+                    <!-- Nội dung chi tiết của từng Tab -->
+                    <div id="mode-tab-content" class="bg-white rounded-3xl p-6 sm:p-8 border border-blue-100 shadow-xs">
+                        ${renderSelectedModeContent()}
+                    </div>
+                </div>
+            `;
+        }
+
+        function switchModeTab(tab) {
+            selectedModeTab = tab;
+            renderModesView(document.getElementById('main-container'));
+        }
+
+        function renderSelectedModeContent() {
+            if (selectedModeTab === 'lesson') {
+                return `
+                    <div class="space-y-4">
+                        <div class="border-b border-slate-100 pb-4">
+                            <h3 class="text-lg font-bold text-slate-800">A. Luyện tập theo từng bài (Leçon 7 – Leçon 18)</h3>
+                            <p class="text-sm text-slate-500 mt-1">Hiển thị toàn bộ câu hỏi thuộc bài được chọn theo đúng thứ tự gốc (không trộn câu, không trộn đáp án). Bạn có thể làm từng câu hoặc chọn nhanh câu bất kỳ.</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
+                            ${LESSONS_META.map(lesson => {
+                                const lessonQs = QUESTION_BANK.filter(q => q.lesson === lesson.id);
+                                const doneCount = lessonQs.filter(q => userStats.completedQuestions[q.id]).length;
+                                const correctCount = lessonQs.filter(q => userStats.completedQuestions[q.id]?.isCorrect).length;
+                                const pct = Math.round((doneCount / lessonQs.length) * 100);
+
+                                return `
+                                    <div class="rounded-2xl border border-blue-100 p-4 hover:border-pastel-primary transition flex flex-col justify-between bg-pastel-bg/40">
+                                        <div>
+                                            <div class="flex items-center justify-between gap-2 mb-2">
+                                                <span class="px-2.5 py-0.5 rounded-lg bg-pastel-primaryLight text-pastel-primaryHover text-xs font-bold">Leçon ${lesson.id}</span>
+                                                <span class="text-xs font-medium text-slate-500">${lessonQs.length} câu</span>
+                                            </div>
+                                            <h4 class="font-bold text-slate-800 text-sm sm:text-base mb-3">${lesson.title}</h4>
+                                        </div>
+
+                                        <div class="space-y-3">
+                                            <div>
+                                                <div class="flex justify-between text-xs text-slate-500 mb-1">
+                                                    <span>Đã làm: ${doneCount}/${lessonQs.length}</span>
+                                                    <span class="text-emerald-600 font-medium">Đúng: ${correctCount}</span>
+                                                </div>
+                                                <div class="w-full bg-slate-200/70 h-1.5 rounded-full overflow-hidden">
+                                                    <div class="bg-pastel-primary h-full rounded-full" style="width: ${pct}%"></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="flex gap-2">
+                                                <button onclick="startLessonMode(${lesson.id}, 0)" class="flex-1 py-2.5 px-3 rounded-xl bg-pastel-primary hover:bg-pastel-primaryHover text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+                                                    Làm toàn bộ bài
+                                                </button>
+                                                <button onclick="openQuestionPicker(${lesson.id})" class="py-2.5 px-3 rounded-xl bg-white hover:bg-pastel-primaryLight text-pastel-primaryHover border border-blue-200 text-xs sm:text-sm font-semibold transition cursor-pointer" title="Chọn câu hỏi cụ thể để bắt đầu">
+                                                    Chọn câu
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (selectedModeTab === 'group') {
+                const groups = [
+                    { id: '7-8', title: 'Leçons 7–8', desc: 'Shopping & Le coin des artistes', lessons: [7, 8] },
+                    { id: '9-10', title: 'Leçons 9–10', desc: "Appartement à louer & C'est par où ?", lessons: [9, 10] },
+                    { id: '11-12', title: 'Leçons 11–12', desc: 'Bon voyage ! & Marseille', lessons: [11, 12] },
+                    { id: '13-14', title: 'Leçons 13–14', desc: 'Un aller simple & À Londres', lessons: [13, 14] },
+                    { id: '15-16', title: 'Leçons 15–16', desc: 'Le dimanche matin & Une journée avec Laure Manaudou', lessons: [15, 16] },
+                    { id: '17-18', title: 'Leçons 17–18', desc: 'On fait des crêpes ? & Il est comment ?', lessons: [17, 18] },
+                    { id: 'all', title: 'Toàn bộ Leçons 7–18', desc: 'Tổng hợp đầy đủ 12 bài học trong tài liệu', lessons: [7,8,9,10,11,12,13,14,15,16,17,18], highlight: true }
+                ];
+
+                return `
+                    <div class="space-y-4">
+                        <div class="border-b border-slate-100 pb-4">
+                            <h3 class="text-lg font-bold text-slate-800">B. Luyện tập theo nhóm bài</h3>
+                            <p class="text-sm text-slate-500 mt-1">Ôn tập theo cụm 2 bài học như cấu trúc đề trong tài liệu hoặc tổng ôn toàn bộ 170 câu.</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                            ${groups.map(g => {
+                                const qs = QUESTION_BANK.filter(q => g.lessons.includes(q.lesson));
+                                return `
+                                    <div class="rounded-2xl border ${g.highlight ? 'border-amber-200 bg-pastel-accentLight/30' : 'border-blue-100 bg-pastel-bg/40'} p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                        <div>
+                                            <div class="flex items-center gap-2 mb-1">
+                                                <h4 class="font-bold text-slate-800 text-base">${g.title}</h4>
+                                                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${g.highlight ? 'bg-amber-100 text-amber-800' : 'bg-pastel-primaryLight text-pastel-primaryHover'}">${qs.length} câu</span>
+                                            </div>
+                                            <p class="text-xs sm:text-sm text-slate-500">${g.desc}</p>
+                                        </div>
+                                        <button onclick="startGroupMode('${g.id}')" class="px-5 py-2.5 rounded-xl ${g.highlight ? 'bg-pastel-accent hover:bg-amber-600' : 'bg-pastel-primary hover:bg-pastel-primaryHover'} text-white text-sm font-semibold whitespace-nowrap transition cursor-pointer">
+                                            Luyện ngay
+                                        </button>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (selectedModeTab === 'random') {
+                return `
+                    <div class="space-y-6 max-w-2xl">
+                        <div class="border-b border-slate-100 pb-4">
+                            <h3 class="text-lg font-bold text-slate-800">C. Luyện tập ngẫu nhiên (Trộn câu hỏi & Trộn đáp án)</h3>
+                            <p class="text-sm text-slate-500 mt-1">Hệ thống lấy ngẫu nhiên câu hỏi từ phạm vi bạn chọn, xáo trộn thứ tự câu hỏi và xáo trộn phương án A, B, C, D nhưng vẫn giữ nguyên đáp án đúng tương ứng.</p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">1. Chọn phạm vi kiến thức:</label>
+                                <select id="random-scope" class="w-full p-3 rounded-xl border border-blue-200 bg-white text-slate-800 text-sm focus:outline-hidden focus:border-pastel-primary">
+                                    <option value="all">Toàn bộ Leçons 7–18 (170 câu)</option>
+                                    <option value="7-8">Nhóm Leçons 7–8 (20 câu)</option>
+                                    <option value="9-10">Nhóm Leçons 9–10 (30 câu)</option>
+                                    <option value="11-12">Nhóm Leçons 11–12 (30 câu)</option>
+                                    <option value="13-14">Nhóm Leçons 13–14 (30 câu)</option>
+                                    <option value="15-16">Nhóm Leçons 15–16 (30 câu)</option>
+                                    <option value="17-18">Nhóm Leçons 17–18 (30 câu)</option>
+                                    ${LESSONS_META.map(l => `<option value="L_${l.id}">${l.title} (${l.count} câu)</option>`).join('')}
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">2. Chọn số lượng câu hỏi:</label>
+                                <div class="grid grid-cols-3 sm:grid-cols-6 gap-2" id="random-count-group">
+                                    ${[10, 20, 30, 40, 50, 'all'].map((cnt, idx) => `
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="randomCount" value="${cnt}" class="peer sr-only" ${idx === 1 ? 'checked' : ''}>
+                                            <div class="py-2.5 px-3 text-center rounded-xl border border-blue-200 text-sm font-semibold text-slate-700 peer-checked:bg-pastel-accent peer-checked:text-white peer-checked:border-pastel-accent transition">
+                                                ${cnt === 'all' ? 'Toàn bộ' : cnt + ' câu'}
+                                            </div>
+                                        </label>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <div class="pt-2">
+                                <button onclick="handleStartRandom()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-pastel-accent hover:bg-amber-600 text-white font-semibold text-base shadow-xs transition cursor-pointer">
+                                    Bắt đầu luyện ngẫu nhiên
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (selectedModeTab === 'exam') {
+                return `
+                    <div class="space-y-6 max-w-2xl">
+                        <div class="border-b border-slate-100 pb-4">
+                            <h3 class="text-lg font-bold text-slate-800">D. Kiểm tra như thi thật</h3>
+                            <p class="text-sm text-slate-500 mt-1">Mô phỏng phòng thi thực tế: Có đồng hồ đếm ngược, không hiển thị đáp án đúng/sai trong lúc làm bài. Kết quả và giải thích chi tiết sẽ hiển thị sau khi bạn nhấn <strong>NỘP BÀI</strong>.</p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">1. Chọn phạm vi bài thi:</label>
+                                <select id="exam-scope" class="w-full p-3 rounded-xl border border-blue-200 bg-white text-slate-800 text-sm focus:outline-hidden focus:border-pastel-primary">
+                                    <option value="all">Toàn bộ Leçons 7–18 (170 câu)</option>
+                                    <option value="7-8">Nhóm Leçons 7–8 (20 câu)</option>
+                                    <option value="9-10">Nhóm Leçons 9–10 (30 câu)</option>
+                                    <option value="11-12">Nhóm Leçons 11–12 (30 câu)</option>
+                                    <option value="13-14">Nhóm Leçons 13–14 (30 câu)</option>
+                                    <option value="15-16">Nhóm Leçons 15–16 (30 câu)</option>
+                                    <option value="17-18">Nhóm Leçons 17–18 (30 câu)</option>
+                                    ${LESSONS_META.map(l => `<option value="L_${l.id}">${l.title} (${l.count} câu)</option>`).join('')}
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-2">2. Số lượng câu hỏi:</label>
+                                    <select id="exam-count" class="w-full p-3 rounded-xl border border-blue-200 bg-white text-slate-800 text-sm focus:outline-hidden focus:border-pastel-primary">
+                                        <option value="10">10 câu</option>
+                                        <option value="20" selected>20 câu</option>
+                                        <option value="30">30 câu</option>
+                                        <option value="40">40 câu</option>
+                                        <option value="50">50 câu</option>
+                                        <option value="all">Toàn bộ phạm vi</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-2">3. Thời gian làm bài:</label>
+                                    <select id="exam-duration" class="w-full p-3 rounded-xl border border-blue-200 bg-white text-slate-800 text-sm focus:outline-hidden focus:border-pastel-primary">
+                                        <option value="5">5 phút</option>
+                                        <option value="10">10 phút</option>
+                                        <option value="15" selected>15 phút</option>
+                                        <option value="20">20 phút</option>
+                                        <option value="30">30 phút</option>
+                                        <option value="45">45 phút</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="pt-2">
+                                <button onclick="handleStartExam()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-pastel-accent hover:bg-amber-600 text-white font-semibold text-base shadow-xs transition cursor-pointer">
+                                    Bắt đầu làm bài thi
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function getQuestionsByScope(scopeVal) {
+            if (scopeVal === 'all') return [...QUESTION_BANK];
+            if (scopeVal.startsWith('L_')) {
+                const lId = parseInt(scopeVal.replace('L_', ''), 10);
+                return QUESTION_BANK.filter(q => q.lesson === lId);
+            }
+            const [start, end] = scopeVal.split('-').map(Number);
+            return QUESTION_BANK.filter(q => q.lesson >= start && q.lesson <= end);
+        }
+
+        function startLessonMode(lessonId, startIndex = 0) {
+            const meta = LESSONS_META.find(l => l.id === lessonId);
+            const qs = QUESTION_BANK.filter(q => q.lesson === lessonId);
+            startQuiz({
+                mode: 'lesson',
+                modeTitle: meta ? meta.title : `Leçon ${lessonId}`,
+                questions: qs,
+                isExam: false,
+                shuffleQuestions: false,
+                shuffleOptions: false,
+                startIndex
+            });
+        }
+
+        function openQuestionPicker(lessonId) {
+            const meta = LESSONS_META.find(l => l.id === lessonId);
+            const qs = QUESTION_BANK.filter(q => q.lesson === lessonId);
+
+            const modal = document.getElementById('custom-modal');
+            document.getElementById('modal-title').textContent = `Chọn câu hỏi - ${meta.title}`;
+            const msgEl = document.getElementById('modal-message');
+            msgEl.innerHTML = `
+                <p class="mb-3 text-slate-600">Nhấn vào số thứ tự câu bên dưới để bắt đầu làm từ câu đó:</p>
+                <div class="grid grid-cols-5 gap-2 max-h-60 overflow-y-auto p-1">
+                    ${qs.map((q, idx) => {
+                        const status = userStats.completedQuestions[q.id];
+                        let cls = 'bg-slate-100 text-slate-700 hover:bg-pastel-primaryLight';
+                        if (status) {
+                            cls = status.isCorrect ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-red-100 text-red-800 border border-red-300';
+                        }
+                        return `<button onclick="closeModal(); startLessonMode(${lessonId}, ${idx})" class="py-2 rounded-xl font-bold text-sm ${cls} transition cursor-pointer">Câu ${q.originalNum}</button>`;
+                    }).join('')}
+                </div>
+            `;
+            const actionsEl = document.getElementById('modal-actions');
+            actionsEl.innerHTML = `<button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-sm cursor-pointer">Đóng</button>`;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function startGroupMode(groupId) {
+            const qs = getQuestionsByScope(groupId);
+            const title = groupId === 'all' ? 'Toàn bộ Leçons 7–18' : `Nhóm Leçons ${groupId.replace('-', '–')}`;
+            startQuiz({
+                mode: 'group',
+                modeTitle: title,
+                questions: qs,
+                isExam: false,
+                shuffleQuestions: false,
+                shuffleOptions: false
+            });
+        }
+
+        function handleStartRandom() {
+            const scope = document.getElementById('random-scope').value;
+            const countVal = document.querySelector('input[name="randomCount"]:checked').value;
+            let pool = getQuestionsByScope(scope);
+            pool = shuffleArray(pool);
+
+            if (countVal !== 'all') {
+                const limit = parseInt(countVal, 10);
+                pool = pool.slice(0, Math.min(limit, pool.length));
+            }
+
+            startQuiz({
+                mode: 'random',
+                modeTitle: `Luyện ngẫu nhiên (${pool.length} câu)`,
+                questions: pool,
+                isExam: false,
+                shuffleQuestions: true,
+                shuffleOptions: true
+            });
+        }
+
+        function handleStartExam() {
+            const scope = document.getElementById('exam-scope').value;
+            const countVal = document.getElementById('exam-count').value;
+            const duration = parseInt(document.getElementById('exam-duration').value, 10);
+
+            let pool = getQuestionsByScope(scope);
+            pool = shuffleArray(pool);
+
+            if (countVal !== 'all') {
+                const limit = parseInt(countVal, 10);
+                pool = pool.slice(0, Math.min(limit, pool.length));
+            }
+
+            startQuiz({
+                mode: 'exam',
+                modeTitle: `Thi thử (${pool.length} câu • ${duration} phút)`,
+                questions: pool,
+                isExam: true,
+                examMinutes: duration,
+                shuffleQuestions: true,
+                shuffleOptions: true
+            });
+        }
+
+        // =========================================================================
+        // 7. GIAO DIỆN LÀM BÀI (QUIZ & EXAM)
+        // =========================================================================
+        function renderQuizView(container) {
+            const total = quizSession.questions.length;
+            const idx = quizSession.currentIndex;
+            const q = quizSession.questions[idx];
+            const selectedOpt = quizSession.userAnswers[idx];
+            const hasAnswered = selectedOpt !== undefined;
+            const answeredCount = Object.keys(quizSession.userAnswers).length;
+            const progressPct = Math.round((answeredCount / total) * 100);
+            const optionLetters = ['A', 'B', 'C', 'D'];
+
+            const lessonInfo = LESSONS_META.find(l => l.id === q.lesson);
+
+            container.innerHTML = `
+                <div class="fade-in space-y-5">
+                    <!-- Thanh thông tin trên cùng của bài làm -->
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-blue-100 shadow-xs flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold ${quizSession.isExam ? 'bg-pastel-accentLight text-amber-800' : 'bg-pastel-primaryLight text-pastel-primaryHover'}">
+                                    ${quizSession.isExam ? 'CHẾ ĐỘ THI THỬ' : 'CHẾ ĐỘ LUYỆN TẬP'}
+                                </span>
+                                <span class="text-xs text-slate-500 font-medium">${lessonInfo ? lessonInfo.title : ''}</span>
+                            </div>
+                            <h2 class="font-bold text-slate-800 text-base sm:text-lg mt-1">${quizSession.modeTitle}</h2>
+                        </div>
+
+                        <div class="flex items-center gap-3 sm:gap-4">
+                            ${quizSession.isExam ? `
+                                <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200">
+                                    <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span id="exam-timer-display" class="font-mono font-bold text-base text-amber-800">${formatTime(quizSession.remainingSeconds)}</span>
+                                </div>
+                            ` : ''}
+
+                            <button onclick="confirmSubmitQuiz()" class="px-4 sm:px-5 py-2.5 rounded-xl bg-pastel-accent hover:bg-amber-600 text-white font-semibold text-sm shadow-xs transition cursor-pointer">
+                                NỘP BÀI
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Thanh tiến độ -->
+                    <div class="bg-white rounded-2xl px-5 py-3.5 border border-blue-100 shadow-xs">
+                        <div class="flex items-center justify-between text-xs sm:text-sm font-medium text-slate-600 mb-2">
+                            <span>Tiến độ hoàn thành: <strong class="text-pastel-primaryHover">${answeredCount}/${total}</strong> câu</span>
+                            <span>${progressPct}%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                            <div class="bg-pastel-primary h-full rounded-full transition-all duration-300" style="width: ${progressPct}%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Bố cục 2 cột trên iPad/Desktop: Khung câu hỏi + Bảng điều hướng số câu -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                        <!-- Cột trái: Câu hỏi & 4 phương án -->
+                        <div class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 border border-blue-100 shadow-xs space-y-6">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                                <span class="text-sm sm:text-base font-bold text-pastel-primaryHover">
+                                    Question ${idx + 1}/${total}
+                                </span>
+                                <span class="text-xs text-slate-400">Câu ${q.originalNum} • Leçon ${q.lesson}</span>
+                            </div>
+
+                            <!-- Nội dung câu hỏi -->
+                            <div class="text-lg sm:text-xl font-semibold text-slate-800 leading-relaxed">
+                                ${escapeHtml(q.question)}
+                            </div>
+
+                            <!-- Danh sách 4 phương án A, B, C, D -->
+                            <div class="space-y-3">
+                                ${q.options.map((optText, optIdx) => {
+                                    let btnClass = 'border-slate-200 bg-white hover:bg-pastel-bg hover:border-pastel-primary text-slate-800';
+                                    let badgeClass = 'bg-slate-100 text-slate-700';
+
+                                    if (!quizSession.isExam && hasAnswered) {
+                                        // Chế độ luyện tập: tô màu ngay sau khi chọn
+                                        if (optIdx === q.correctIndex) {
+                                            btnClass = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-medium';
+                                            badgeClass = 'bg-emerald-500 text-white';
+                                        } else if (optIdx === selectedOpt && selectedOpt !== q.correctIndex) {
+                                            btnClass = 'border-red-400 bg-red-50 text-red-900';
+                                            badgeClass = 'bg-red-500 text-white';
+                                        } else {
+                                            btnClass = 'border-slate-100 bg-slate-50/60 text-slate-400';
+                                            badgeClass = 'bg-slate-100 text-slate-400';
+                                        }
+                                    } else if (selectedOpt === optIdx) {
+                                        // Chế độ thi thử: chỉ tô màu phương án đã chọn
+                                        btnClass = 'border-pastel-primary bg-pastel-primaryLight text-slate-900 font-medium shadow-xs';
+                                        badgeClass = 'bg-pastel-primary text-white';
+                                    }
+
+                                    return `
+                                        <button onclick="selectOption(${optIdx})" class="w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition flex items-center gap-3.5 cursor-pointer ${btnClass}">
+                                            <span class="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 transition ${badgeClass}">
+                                                ${optionLetters[optIdx]}
+                                            </span>
+                                            <span class="text-base leading-snug">${escapeHtml(optText)}</span>
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+
+                            <!-- Phản hồi ngay lập tức trong chế độ luyện tập -->
+                            ${(!quizSession.isExam && hasAnswered) ? renderImmediateFeedback(q, selectedOpt) : ''}
+
+                            <!-- Thanh nút điều hướng câu hỏi -->
+                            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+                                <button onclick="prevQuestion()" ${idx === 0 ? 'disabled' : ''} class="px-4 py-3 rounded-xl font-semibold text-sm flex items-center gap-1.5 transition ${idx === 0 ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer'}">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                                    <span>CÂU TRƯỚC</span>
+                                </button>
+
+                                <button onclick="skipQuestion()" class="px-4 py-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-sm transition cursor-pointer">
+                                    BỎ QUA
+                                </button>
+
+                                ${idx < total - 1 ? `
+                                    <button onclick="nextQuestion()" class="px-5 py-3 rounded-xl bg-pastel-primary hover:bg-pastel-primaryHover text-white font-semibold text-sm flex items-center gap-1.5 shadow-xs transition cursor-pointer">
+                                        <span>CÂU TIẾP THEO</span>
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                    </button>
+                                ` : `
+                                    <button onclick="confirmSubmitQuiz()" class="px-5 py-3 rounded-xl bg-pastel-accent hover:bg-amber-600 text-white font-semibold text-sm flex items-center gap-1.5 shadow-xs transition cursor-pointer">
+                                        <span>HOÀN THÀNH & NỘP BÀI</span>
+                                    </button>
+                                `}
+                            </div>
+                        </div>
+
+                        <!-- Cột phải: Bảng số thứ tự câu hỏi -->
+                        <div class="lg:col-span-4 bg-white rounded-3xl p-5 border border-blue-100 shadow-xs space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-bold text-slate-800 text-sm">Danh sách câu hỏi</h3>
+                                <span class="text-xs text-slate-500">${answeredCount}/${total} đã chọn</span>
+                            </div>
+
+                            <div class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-80 overflow-y-auto p-1">
+                                ${quizSession.questions.map((item, qIdx) => {
+                                    const ans = quizSession.userAnswers[qIdx];
+                                    const isCurrent = qIdx === idx;
+                                    let btnStyle = 'bg-slate-100 text-slate-600 hover:bg-slate-200';
+
+                                    if (ans !== undefined) {
+                                        if (!quizSession.isExam) {
+                                            btnStyle = (ans === item.correctIndex)
+                                                ? 'bg-emerald-500 text-white'
+                                                : 'bg-red-500 text-white';
+                                        } else {
+                                            btnStyle = 'bg-pastel-primary text-white';
+                                        }
+                                    }
+
+                                    if (isCurrent) {
+                                        btnStyle += ' ring-2 ring-offset-2 ring-amber-400';
+                                    }
+
+                                    return `
+                                        <button onclick="jumpToQuestion(${qIdx})" class="h-10 rounded-xl font-bold text-xs sm:text-sm transition cursor-pointer ${btnStyle}">
+                                            ${qIdx + 1}
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+
+                            <!-- Chú thích màu sắc -->
+                            <div class="pt-3 border-t border-slate-100 flex flex-wrap gap-3 text-xs text-slate-500">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-3 h-3 rounded-xs bg-slate-200 inline-block"></span> Chưa làm
+                                </div>
+                                ${quizSession.isExam ? `
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-3 h-3 rounded-xs bg-pastel-primary inline-block"></span> Đã chọn
+                                    </div>
+                                ` : `
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-3 h-3 rounded-xs bg-emerald-500 inline-block"></span> Đúng
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="w-3 h-3 rounded-xs bg-red-500 inline-block"></span> Sai
+                                    </div>
+                                `}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderImmediateFeedback(q, selectedOpt) {
+            const isCorrect = selectedOpt === q.correctIndex;
+            const correctLetter = ['A', 'B', 'C', 'D'][q.correctIndex];
+
+            if (isCorrect) {
+                return `
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-1.5 fade-in">
+                        <div class="flex items-center gap-2 font-bold text-emerald-700 text-sm sm:text-base">
+                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span>Chính xác!</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-emerald-800 leading-relaxed">
+                            <strong>Giải thích:</strong> ${escapeHtml(q.explanation)}
+                        </p>
+                    </div>
+                `;
+            } else {
+                return `
+                    <div class="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-900 space-y-1.5 fade-in">
+                        <div class="flex items-center gap-2 font-bold text-red-700 text-sm sm:text-base">
+                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span>Chưa chính xác! Đáp án đúng là ${correctLetter}.</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-red-800 leading-relaxed">
+                            <strong>Giải thích:</strong> ${escapeHtml(q.explanation)}
+                        </p>
+                    </div>
+                `;
+            }
+        }
+
+        function selectOption(optIdx) {
+            const idx = quizSession.currentIndex;
+            // Trong chế độ luyện tập, nếu đã chọn rồi thì khóa lựa chọn để đảm bảo tính khách quan của phản hồi
+            if (!quizSession.isExam && quizSession.userAnswers[idx] !== undefined) {
+                return;
+            }
+            quizSession.userAnswers[idx] = optIdx;
+            renderQuizView(document.getElementById('main-container'));
+        }
+
+        function prevQuestion() {
+            if (quizSession.currentIndex > 0) {
+                quizSession.currentIndex--;
+                renderQuizView(document.getElementById('main-container'));
+            }
+        }
+
+        function nextQuestion() {
+            if (quizSession.currentIndex < quizSession.questions.length - 1) {
+                quizSession.currentIndex++;
+                renderQuizView(document.getElementById('main-container'));
+            }
+        }
+
+        function skipQuestion() {
+            // Chuyển sang câu tiếp theo mà không ghi nhận đáp án (nếu đang ở câu cuối thì quay về câu chưa làm đầu tiên)
+            const total = quizSession.questions.length;
+            if (quizSession.currentIndex < total - 1) {
+                quizSession.currentIndex++;
+            } else {
+                const firstUnanswered = quizSession.questions.findIndex((_, i) => quizSession.userAnswers[i] === undefined);
+                if (firstUnanswered !== -1) {
+                    quizSession.currentIndex = firstUnanswered;
+                }
+            }
+            renderQuizView(document.getElementById('main-container'));
+        }
+
+        function jumpToQuestion(targetIdx) {
+            quizSession.currentIndex = targetIdx;
+            renderQuizView(document.getElementById('main-container'));
+        }
+
+        function confirmSubmitQuiz() {
+            const total = quizSession.questions.length;
+            const answered = Object.keys(quizSession.userAnswers).length;
+            const unanswered = total - answered;
+
+            const msg = unanswered > 0
+                ? `Bạn đã làm ${answered}/${total} câu (còn ${unanswered} câu chưa trả lời). Bạn có chắc chắn muốn nộp bài không?`
+                : `Bạn đã hoàn thành tất cả ${total}/${total} câu hỏi. Xác nhận nộp bài để xem kết quả?`;
+
+            showModal("Xác nhận nộp bài", msg, [
+                { text: "Làm tiếp", primary: false },
+                { text: "Nộp bài ngay", primary: true, onClick: () => finishQuiz(false) }
+            ]);
+        }
+
+        function finishQuiz(isTimeout = false) {
+            stopTimer();
+            const total = quizSession.questions.length;
+            let correct = 0;
+            let wrong = 0;
+            let unanswered = 0;
+
+            quizSession.questions.forEach((q, idx) => {
+                const userAns = quizSession.userAnswers[idx];
+                if (userAns === undefined) {
+                    unanswered++;
+                } else if (userAns === q.correctIndex) {
+                    correct++;
+                    userStats.completedQuestions[q.id] = { isCorrect: true, timestamp: Date.now() };
+                } else {
+                    wrong++;
+                    userStats.completedQuestions[q.id] = { isCorrect: false, timestamp: Date.now() };
+                }
+            });
+
+            const accuracyPct = total > 0 ? Math.round((correct / total) * 100) : 0;
+            const score10 = total > 0 ? (correct / total) * 10 : 0;
+            const durationSec = Math.round((Date.now() - quizSession.startTime) / 1000);
+
+            const resultObj = {
+                id: Date.now(),
+                date: new Date().toLocaleString('vi-VN'),
+                modeTitle: quizSession.modeTitle,
+                total,
+                correct,
+                wrong,
+                unanswered,
+                accuracyPct,
+                score10,
+                durationSec,
+                isTimeout
+            };
+
+            quizSession.finishedResult = resultObj;
+            quizSession.active = false;
+
+            userStats.lastScore10 = score10;
+            userStats.history.unshift(resultObj);
+            if (userStats.history.length > 50) {
+                userStats.history = userStats.history.slice(0, 50);
+            }
+            saveStats();
+
+            renderView('result');
+        }
+
+        // =========================================================================
+        // 8. MÀN HÌNH KẾT QUẢ SAU KHI HOÀN THÀNH
+        // =========================================================================
+        function renderResultView(container) {
+            const res = quizSession.finishedResult;
+            if (!res) {
+                renderView('home');
+                return;
+            }
+
+            let comment = "Cố gắng luyện tập thêm nhé!";
+            if (res.score10 >= 9) comment = "Xuất sắc! Bạn nắm rất vững kiến thức!";
+            else if (res.score10 >= 7) comment = "Rất tốt! Tiếp tục phát huy nhé!";
+            else if (res.score10 >= 5) comment = "Đạt yêu cầu! Hãy xem lại các câu sai để củng cố thêm.";
+
+            container.innerHTML = `
+                <div class="fade-in max-w-2xl mx-auto space-y-6">
+                    <div class="bg-white rounded-3xl p-6 sm:p-10 border border-blue-100 shadow-xs text-center space-y-6">
+                        ${res.isTimeout ? `<span class="inline-block px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs font-bold">Hết thời gian làm bài</span>` : ''}
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">KẾT QUẢ BÀI LÀM</h2>
+                            <p class="text-sm text-slate-500 mt-1">${res.modeTitle}</p>
+                        </div>
+
+                        <!-- Điểm quy đổi thang 10 -->
+                        <div class="inline-flex flex-col items-center justify-center w-40 h-40 rounded-full bg-pastel-primaryLight border-4 border-pastel-primary">
+                            <span class="text-xs font-semibold text-pastel-primaryHover uppercase">Điểm số</span>
+                            <span class="text-4xl font-extrabold text-slate-800 my-0.5">${res.score10.toFixed(1)}</span>
+                            <span class="text-xs font-medium text-slate-500">Thang điểm 10</span>
+                        </div>
+
+                        <p class="text-base font-semibold text-pastel-primaryHover">${comment}</p>
+
+                        <!-- Bảng chỉ số chi tiết -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
+                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div class="text-xs text-slate-500">Tổng số câu</div>
+                                <div class="text-lg font-bold text-slate-800">${res.total}</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-100">
+                                <div class="text-xs text-emerald-700">Trả lời đúng</div>
+                                <div class="text-lg font-bold text-emerald-700">${res.correct}</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-red-50 border border-red-100">
+                                <div class="text-xs text-red-700">Trả lời sai</div>
+                                <div class="text-lg font-bold text-red-700">${res.wrong}</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-100">
+                                <div class="text-xs text-amber-800">Chưa làm</div>
+                                <div class="text-lg font-bold text-amber-800">${res.unanswered}</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-center gap-6 text-sm text-slate-600 pt-2">
+                            <span>Tỷ lệ chính xác: <strong class="text-slate-800">${res.accuracyPct}%</strong></span>
+                            <span>•</span>
+                            <span>Thời gian: <strong class="text-slate-800">${formatTime(res.durationSec)}</strong></span>
+                        </div>
+
+                        <!-- 3 Nút hành động -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
+                            <button onclick="navigateTo('review')" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-pastel-primary hover:bg-pastel-primaryHover text-white font-semibold text-sm shadow-xs transition cursor-pointer">
+                                XEM LẠI ĐÁP ÁN
+                            </button>
+                            <button onclick="retryCurrentQuiz()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-pastel-accent hover:bg-amber-600 text-white font-semibold text-sm shadow-xs transition cursor-pointer">
+                                LÀM LẠI BÀI
+                            </button>
+                            <button onclick="navigateTo('home')" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition cursor-pointer">
+                                VỀ TRANG CHỦ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function retryCurrentQuiz() {
+            if (quizSession.lastConfig) {
+                startQuiz(quizSession.lastConfig);
+            } else {
+                navigateTo('modes');
+            }
+        }
+
+        // =========================================================================
+        // 9. CHẾ ĐỘ XEM LẠI ĐÁP ÁN & BỘ LỌC
+        // =========================================================================
+        function renderReviewView(container) {
+            if (!quizSession.questions || quizSession.questions.length === 0) {
+                navigateTo('home');
+                return;
+            }
+
+            const filter = quizSession.reviewFilter;
+            const optionLetters = ['A', 'B', 'C', 'D'];
+
+            const enriched = quizSession.questions.map((q, idx) => {
+                const userAns = quizSession.userAnswers[idx];
+                let status = 'unanswered';
+                if (userAns !== undefined) {
+                    status = (userAns === q.correctIndex) ? 'correct' : 'wrong';
+                }
+                return { q, idx, userAns, status };
+            });
+
+            const filtered = enriched.filter(item => {
+                if (filter === 'all') return true;
+                return item.status === filter;
+            });
+
+            container.innerHTML = `
+                <div class="fade-in space-y-6">
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Xem lại đáp án chi tiết</h2>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${quizSession.modeTitle}</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="navigateTo('result')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition cursor-pointer">
+                                Quay lại điểm số
+                            </button>
+                            <button onclick="retryCurrentQuiz()" class="px-4 py-2.5 rounded-xl bg-pastel-primary hover:bg-pastel-primaryHover text-white font-semibold text-sm transition cursor-pointer">
+                                Làm lại
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bộ lọc câu hỏi -->
+                    <div class="flex flex-wrap gap-2">
+                        ${[
+                            { id: 'all', label: `Tất cả (${enriched.length})` },
+                            { id: 'correct', label: `Câu trả lời đúng (${enriched.filter(x => x.status === 'correct').length})` },
+                            { id: 'wrong', label: `Câu trả lời sai (${enriched.filter(x => x.status === 'wrong').length})` },
+                            { id: 'unanswered', label: `Câu chưa làm (${enriched.filter(x => x.status === 'unanswered').length})` }
+                        ].map(f => `
+                            <button onclick="setReviewFilter('${f.id}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${filter === f.id ? 'bg-pastel-primary text-white shadow-xs' : 'bg-white text-slate-600 border border-blue-100 hover:bg-pastel-primaryLight'}">
+                                ${f.label}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <!-- Danh sách câu hỏi -->
+                    <div class="space-y-4">
+                        ${filtered.length === 0 ? `
+                            <div class="bg-white rounded-2xl p-8 text-center text-slate-500 border border-blue-100">
+                                Không có câu hỏi nào thuộc mục lọc này.
+                            </div>
+                        ` : filtered.map(({ q, idx, userAns, status }) => {
+                            let badge = `<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">Chưa làm</span>`;
+                            if (status === 'correct') badge = `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">Đúng</span>`;
+                            if (status === 'wrong') badge = `<span class="px-2.5 py-1 rounded-lg bg-red-100 text-red-800 text-xs font-bold">Sai</span>`;
+
+                            return `
+                                <div class="bg-white rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-xs space-y-4">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-sm font-bold text-pastel-primaryHover">Câu ${idx + 1} <span class="text-slate-400 font-normal">(Leçon ${q.lesson} - Câu ${q.originalNum})</span></span>
+                                        ${badge}
+                                    </div>
+
+                                    <p class="text-base sm:text-lg font-semibold text-slate-800">${escapeHtml(q.question)}</p>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                        ${q.options.map((opt, oIdx) => {
+                                            let style = 'border-slate-100 bg-slate-50/70 text-slate-600';
+                                            let tag = '';
+                                            if (oIdx === q.correctIndex) {
+                                                style = 'border-emerald-400 bg-emerald-50 text-emerald-900 font-semibold';
+                                                tag = '<span class="ml-auto text-xs font-bold text-emerald-700">✓ Đáp án đúng</span>';
+                                            } else if (oIdx === userAns && userAns !== q.correctIndex) {
+                                                style = 'border-red-300 bg-red-50 text-red-900';
+                                                tag = '<span class="ml-auto text-xs font-bold text-red-600">✗ Bạn chọn</span>';
+                                            }
+                                            return `
+                                                <div class="p-3 rounded-xl border flex items-center gap-2.5 text-sm ${style}">
+                                                    <span class="font-bold">${optionLetters[oIdx]}.</span>
+                                                    <span>${escapeHtml(opt)}</span>
+                                                    ${tag}
+                                                </div>
+                                            `;
+                                        }).join('')}
+                                    </div>
+
+                                    <div class="p-3.5 rounded-2xl bg-pastel-bg border border-blue-100 text-xs sm:text-sm text-slate-700">
+                                        <strong class="text-pastel-primaryHover">Giải thích:</strong> ${escapeHtml(q.explanation)}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function setReviewFilter(f) {
+            quizSession.reviewFilter = f;
+            renderReviewView(document.getElementById('main-container'));
+        }
+
+        // =========================================================================
+        // 10. MÀN HÌNH THEO DÕI TIẾN ĐỘ HỌC TẬP (PROGRESS)
+        // =========================================================================
+        function renderProgressView(container) {
+            const totalBank = QUESTION_BANK.length;
+            const completedEntries = Object.values(userStats.completedQuestions);
+            const completedCount = completedEntries.length;
+            const correctCount = completedEntries.filter(x => x.isCorrect).length;
+            const wrongCount = completedCount - correctCount;
+            const overallPct = Math.round((completedCount / totalBank) * 100);
+
+            container.innerHTML = `
+                <div class="fade-in space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-800">Theo dõi tiến độ học tập</h2>
+                            <p class="text-sm text-slate-500">Dữ liệu được lưu tự động trên trình duyệt của bạn</p>
+                        </div>
+                        <button onclick="confirmResetStats()" class="px-4 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-semibold text-xs sm:text-sm transition self-start cursor-pointer">
+                            Đặt lại toàn bộ tiến độ
+                        </button>
+                    </div>
+
+                    <!-- Tổng hợp chỉ số -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-xs">
+                            <div class="text-xs text-slate-500">Mức độ hoàn thành</div>
+                            <div class="text-2xl font-bold text-pastel-primary mt-1">${overallPct}%</div>
+                            <div class="text-xs text-slate-400 mt-1">${completedCount}/${totalBank} câu hỏi</div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-xs">
+                            <div class="text-xs text-slate-500">Câu trả lời đúng</div>
+                            <div class="text-2xl font-bold text-emerald-600 mt-1">${correctCount}</div>
+                            <div class="text-xs text-slate-400 mt-1">Ghi nhận ở lần làm gần nhất</div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-xs">
+                            <div class="text-xs text-slate-500">Câu trả lời sai</div>
+                            <div class="text-2xl font-bold text-red-500 mt-1">${wrongCount}</div>
+                            <div class="text-xs text-slate-400 mt-1">Cần ôn tập lại</div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-xs">
+                            <div class="text-xs text-slate-500">Số lần làm bài</div>
+                            <div class="text-2xl font-bold text-amber-600 mt-1">${userStats.history.length}</div>
+                            <div class="text-xs text-slate-400 mt-1">Lần hoàn thành & nộp bài</div>
+                        </div>
+                    </div>
+
+                    <!-- Tiến độ chi tiết từng Leçon -->
+                    <div class="bg-white rounded-3xl p-6 border border-blue-100 shadow-xs space-y-4">
+                        <h3 class="text-lg font-bold text-slate-800">Tiến độ theo từng Leçon (7–18)</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            ${LESSONS_META.map(lesson => {
+                                const qs = QUESTION_BANK.filter(q => q.lesson === lesson.id);
+                                const done = qs.filter(q => userStats.completedQuestions[q.id]).length;
+                                const right = qs.filter(q => userStats.completedQuestions[q.id]?.isCorrect).length;
+                                const pct = Math.round((done / qs.length) * 100);
+
+                                return `
+                                    <div class="p-4 rounded-2xl bg-pastel-bg/60 border border-blue-100 space-y-2">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="font-bold text-slate-800 text-sm">${lesson.title}</span>
+                                            <span class="text-xs font-bold text-pastel-primaryHover">${pct}%</span>
+                                        </div>
+                                        <div class="w-full bg-slate-200/70 h-2 rounded-full overflow-hidden">
+                                            <div class="bg-pastel-primary h-full rounded-full" style="width: ${pct}%"></div>
+                                        </div>
+                                        <div class="flex items-center justify-between text-xs text-slate-500">
+                                            <span>Đã làm: ${done}/${qs.length} • Đúng: ${right}</span>
+                                            <button onclick="startLessonMode(${lesson.id}, 0)" class="text-pastel-primaryHover font-semibold hover:underline cursor-pointer">
+                                                Luyện bài này →
+                                            </button>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Lịch sử các lần làm bài -->
+                    <div class="bg-white rounded-3xl p-6 border border-blue-100 shadow-xs space-y-4">
+                        <h3 class="text-lg font-bold text-slate-800">Lịch sử các lần làm bài gần đây</h3>
+                        ${userStats.history.length === 0 ? `
+                            <p class="text-sm text-slate-500 py-4 text-center">Bạn chưa hoàn thành bài luyện tập nào. Hãy bắt đầu ngay!</p>
+                        ` : `
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse text-sm">
+                                    <thead>
+                                        <tr class="border-b border-slate-100 text-slate-500 text-xs uppercase">
+                                            <th class="py-3 px-3">Thời gian</th>
+                                            <th class="py-3 px-3">Chế độ / Phạm vi</th>
+                                            <th class="py-3 px-3">Số câu đúng</th>
+                                            <th class="py-3 px-3">Điểm (Thang 10)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100">
+                                        ${userStats.history.map(h => `
+                                            <tr class="hover:bg-slate-50/70">
+                                                <td class="py-3 px-3 text-xs text-slate-500 whitespace-nowrap">${h.date}</td>
+                                                <td class="py-3 px-3 font-medium text-slate-800">${escapeHtml(h.modeTitle)}</td>
+                                                <td class="py-3 px-3 text-slate-600">${h.correct}/${h.total} (${h.accuracyPct}%)</td>
+                                                <td class="py-3 px-3 font-bold ${h.score10 >= 5 ? 'text-emerald-600' : 'text-amber-600'}">${h.score10.toFixed(1)}</td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        `}
+                    </div>
+                </div>
+            `;
+        }
+
+        function confirmResetStats() {
+            showModal(
+                "Xóa dữ liệu tiến độ?",
+                "Toàn bộ lịch sử làm bài, điểm số và thống kê từng câu sẽ bị xóa vĩnh viễn khỏi trình duyệt này.",
+                [
+                    { text: "Hủy", primary: false },
+                    {
+                        text: "Xóa dữ liệu",
+                        primary: true,
+                        onClick: () => {
+                            userStats = { completedQuestions: {}, history: [], lastScore10: null };
+                            saveStats();
+                            renderProgressView(document.getElementById('main-container'));
+                        }
+                    }
+                ]
+            );
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Khởi chạy ứng dụng khi tải xong trang
+        window.addEventListener('DOMContentLoaded', () => {
+            loadStats();
+            renderView('home');
+        });
+    </script>
+</body>
+</html>
